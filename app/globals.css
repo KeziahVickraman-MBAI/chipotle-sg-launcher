@@ -1,26 +1,93 @@
+/*
+ * globals.css — design tokens for Firstfold.
+ *
+ * How theming works:
+ *   1. Colours are CSS variables on :root (light) and .dark (dark).
+ *   2. A tiny script in layout.tsx adds class="dark" to <html> before the page
+ *      paints, based on the saved choice or the OS setting.
+ *   3. `@theme inline` exposes the variables to Tailwind, so `bg-surface`,
+ *      `text-muted`, `border-line` etc. switch automatically with the theme.
+ *   4. Charts use the same variables (fill="var(--c-accent)").
+ */
 @import "tailwindcss";
 
+/* Make Tailwind's `dark:` variant follow the .dark class (not the OS). */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --c-bg: #f6f8f9;
+  --c-surface: #ffffff;
+  --c-border: #d9e0e4;
+  --c-text: #13202a;
+  --c-muted: #55656f;
+  --c-primary: #0b6b6b;
+  --c-accent: #5a43d6;
+  --c-series-2: #2f6fb0;
+  --c-series-3: #7a8894;
+  --c-banner-bg: #e6eef0;
+  --c-quad: #eef2f4; /* tint for chart quadrant backgrounds */
+}
+
+.dark {
+  color-scheme: dark;
+  --c-bg: #0d1418;
+  --c-surface: #151e24;
+  --c-border: #2a363e;
+  --c-text: #e8eef1;
+  --c-muted: #9aaab4;
+  --c-primary: #5ccfc4;
+  --c-accent: #a99bff;
+  --c-series-2: #7db4ea;
+  --c-series-3: #8c9aa5;
+  --c-banner-bg: #1b272e;
+  --c-quad: #1a252c;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-line: var(--c-border);
+  --color-ink: var(--c-text);
+  --color-muted: var(--c-muted);
+  --color-primary: var(--c-primary);
+  --color-accent: var(--c-accent);
+  --color-series-2: var(--c-series-2);
+  --color-series-3: var(--c-series-3);
+  --color-banner: var(--c-banner-bg);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-display: var(--font-newsreader);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+/* Visible keyboard focus everywhere. */
+:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Recharts draws an outline on click in some browsers; hide it. */
+.recharts-wrapper *:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Numbers that line up in columns. */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
