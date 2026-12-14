@@ -385,7 +385,15 @@ for wk, g in social.groupby("week_start"):
 
 examples = []
 for tag in TAG_LABELS:
-    sub = social[social["tag"] == tag].sort_values("comment_id").drop_duplicates("text").head(3)
+    # Lowest comment ids first, but at most one example per item so the
+    # examples show a spread of the menu (item-less comments count as one).
+    sub = (
+        social[social["tag"] == tag]
+        .sort_values("comment_id")
+        .assign(_k=lambda d: d["item"].fillna("(none)"))
+        .drop_duplicates("_k")
+        .head(3)
+    )
     for _, row in sub.iterrows():
         examples.append({
             "tag": tag,

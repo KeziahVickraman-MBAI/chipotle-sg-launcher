@@ -67,7 +67,8 @@ export default function VoiceOfCustomerPage() {
           summary={
             door !== null && hero !== null && (
               <>
-                The {door.item} has {pct(byItem[door.item]?.buzz_share)} of item buzz but a {pct(door.return_rate)} return rate.
+                The {door.item} takes {pct(byItem[door.item]?.buzz_share)} of item buzz, yet only {pct(door.return_rate)} of
+                customers who start with it come back.
                 The {hero.item} has just {pct(byItem[hero.item]?.buzz_share)} of the buzz and the best return rate,{" "}
                 {pct(hero.return_rate)}.
               </>

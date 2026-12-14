@@ -25,6 +25,10 @@ type Props = {
 
 const asPct = (v: number) => `${Math.round(v * 100)}%`;
 
+/** Evenly spaced ticks from 0 to max, e.g. ticks(0.3, 0.05) -> [0, 0.05, …, 0.3]. */
+const ticks = (max: number, step: number) =>
+  Array.from({ length: Math.round(max / step) + 1 }, (_, i) => +(i * step).toFixed(2));
+
 export default function TrialReturnScatter({ segment, axis }: Props) {
   const { thresholds, hidden_favourite } = segment;
   const points = segment.items.filter((i) => i.category === "main" && i.return_rate !== null);
@@ -42,6 +46,7 @@ export default function TrialReturnScatter({ segment, axis }: Props) {
     const isHero = payload.item === hidden_favourite;
     const colour = isHero ? "var(--c-accent)" : "var(--c-primary)";
     const r = isHero ? 9 : 6;
+    const onRight = payload.trial_share > axis.x_max * 0.5;
     return (
       <g>
         {/* 2px surface-coloured ring keeps overlapping dots distinct */}
@@ -53,8 +58,11 @@ export default function TrialReturnScatter({ segment, axis }: Props) {
         />
         {isHero && <circle cx={cx} cy={cy} r={r + 5} fill="none" stroke={colour} strokeWidth={1.5} />}
         {labelled.has(payload.item) && (
+          // Points near the right edge get their label on the left so the
+          // text isn't clipped.
           <text
-            x={cx + r + 8} y={cy + 4}
+            x={onRight ? cx - r - 8 : cx + r + 8} y={cy + 4}
+            textAnchor={onRight ? "end" : "start"}
             fontSize={12} fontWeight={isHero ? 700 : 500}
             fill="var(--c-text)"
           >
@@ -98,13 +106,13 @@ export default function TrialReturnScatter({ segment, axis }: Props) {
           ))}
           <CartesianGrid stroke="var(--c-border)" strokeDasharray="0" vertical={false} />
           <XAxis
-            type="number" dataKey="trial_share" domain={[0, axis.x_max]}
+            type="number" dataKey="trial_share" domain={[0, axis.x_max]} ticks={ticks(axis.x_max, 0.05)}
             tickFormatter={asPct} tick={{ fill: "var(--c-muted)", fontSize: 12 }}
             stroke="var(--c-border)"
             label={{ value: "Trial share: % of first orders with the item →", position: "insideBottom", offset: -18, fill: "var(--c-muted)", fontSize: 12 }}
           />
           <YAxis
-            type="number" dataKey="return_rate" domain={[0, axis.y_max]}
+            type="number" dataKey="return_rate" domain={[0, axis.y_max]} ticks={ticks(axis.y_max, 0.2)}
             tickFormatter={asPct} tick={{ fill: "var(--c-muted)", fontSize: 12 }}
             stroke="var(--c-border)" width={44}
           />

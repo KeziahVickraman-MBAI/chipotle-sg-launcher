@@ -28,7 +28,7 @@ export default function TagStackedBar({ items, noItem }: Props) {
         <BarChart data={rows} layout="vertical" margin={{ top: 4, right: 16, bottom: 4, left: 0 }} barCategoryGap={6}>
           <CartesianGrid stroke="var(--c-border)" horizontal={false} />
           <XAxis type="number" allowDecimals={false} tick={{ fill: "var(--c-muted)", fontSize: 12 }} stroke="var(--c-border)" />
-          <YAxis type="category" dataKey="name" width={150} tick={{ fill: "var(--c-text)", fontSize: 12 }} stroke="var(--c-border)" />
+          <YAxis type="category" dataKey="name" width={170} tick={{ fill: "var(--c-text)", fontSize: 12 }} stroke="var(--c-border)" />
           <Tooltip
             cursor={{ fill: "var(--c-quad)" }}
             contentStyle={{ background: "var(--c-surface)", border: "1px solid var(--c-border)", borderRadius: 6, fontSize: 12 }}

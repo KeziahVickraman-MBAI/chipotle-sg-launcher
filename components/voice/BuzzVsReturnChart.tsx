@@ -34,7 +34,7 @@ export default function BuzzVsReturnChart({ items, hiddenFavourite }: Props) {
           <BarChart data={rows} layout="vertical" margin={{ top: 4, right: 40, bottom: 4, left: 0 }} barCategoryGap={8}>
             <XAxis type="number" domain={[0, "dataMax"]} hide />
             <YAxis
-              type="category" dataKey="item" hide={!showNames} width={showNames ? 140 : 0}
+              type="category" dataKey="item" hide={!showNames} width={showNames ? 160 : 0}
               tick={{ fill: "var(--c-text)", fontSize: 12 }} stroke="var(--c-border)"
             />
             <Tooltip

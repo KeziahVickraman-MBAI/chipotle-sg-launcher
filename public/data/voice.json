@@ -246,17 +246,17 @@
     },
     {
       "tag": "first_reaction",
-      "item": "Sambal Chicken Bowl",
+      "item": "Chicken Burrito Bowl",
       "platform": "TikTok",
-      "date": "2027-03-25",
-      "text": "never had sambal chicken bowl before, didn't expect that"
+      "date": "2027-04-21",
+      "text": "ok the chicken burrito bowl actually slaps"
     },
     {
       "tag": "first_reaction",
-      "item": "Sambal Chicken Bowl",
-      "platform": "YouTube",
-      "date": "2027-05-21",
-      "text": "tried the sambal chicken bowl because of the hype, it's decent"
+      "item": "Steak Burrito",
+      "platform": "TikTok",
+      "date": "2027-04-26",
+      "text": "steak burrito was so much better than i thought"
     },
     {
       "tag": "return_signal",
@@ -267,17 +267,17 @@
     },
     {
       "tag": "return_signal",
-      "item": "Sambal Chicken Bowl",
+      "item": "Chicken Burrito Bowl",
       "platform": "TikTok",
-      "date": "2027-04-21",
-      "text": "already back for the sambal chicken bowl again"
+      "date": "2027-03-20",
+      "text": "will 100% get the chicken burrito bowl again"
     },
     {
       "tag": "return_signal",
-      "item": "Sambal Chicken Bowl",
-      "platform": "TikTok",
-      "date": "2027-04-14",
-      "text": "came back twice this week just for the sambal chicken bowl"
+      "item": "Steak Burrito",
+      "platform": "Reddit",
+      "date": "2027-03-16",
+      "text": "steak burrito is the only thing i order now"
     },
     {
       "tag": "price_queue",
@@ -288,17 +288,17 @@
     },
     {
       "tag": "price_queue",
-      "item": null,
-      "platform": "TikTok",
-      "date": "2027-04-08",
-      "text": "queue at jewel was insane"
-    },
-    {
-      "tag": "price_queue",
       "item": "Sambal Chicken Bowl",
       "platform": "TikTok",
       "date": "2027-05-08",
       "text": "waited 25 min for my sambal chicken bowl"
+    },
+    {
+      "tag": "price_queue",
+      "item": "Chicken Burrito Bowl",
+      "platform": "Reddit",
+      "date": "2027-05-13",
+      "text": "waited 25 min for my chicken burrito bowl"
     }
   ]
 }

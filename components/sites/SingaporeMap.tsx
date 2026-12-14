@@ -35,7 +35,7 @@ export default function SingaporeMap({ data, selectedId, onSelect }: Props) {
       <path d={data.map.island_path} fill="var(--c-quad)" stroke="var(--c-border)" strokeWidth={2} />
       <ellipse cx={395} cy={420} rx={28} ry={9} fill="var(--c-quad)" stroke="var(--c-border)" strokeWidth={2} />
       {data.map.labels.map((l) => (
-        <text key={l.text} x={l.x} y={l.y} fontSize={13} fill="var(--c-muted)" textAnchor="middle">
+        <text key={l.text} x={l.x} y={l.y} fontSize={18} fill="var(--c-muted)" textAnchor="middle">
           {l.text}
         </text>
       ))}
@@ -57,7 +57,7 @@ export default function SingaporeMap({ data, selectedId, onSelect }: Props) {
 
       {/* 3. Our outlets */}
       {data.outlets.map((o) => (
-        <rect key={o.id} x={o.x - 7} y={o.y - 7} width={14} height={14} rx={2}
+        <rect key={o.id} x={o.x - 9} y={o.y - 9} width={18} height={18} rx={2}
           fill="var(--c-text)" stroke="var(--c-surface)" strokeWidth={2}>
           <title>{o.name}</title>
         </rect>
@@ -83,16 +83,16 @@ export default function SingaporeMap({ data, selectedId, onSelect }: Props) {
           >
             {/* invisible larger hit area for touch */}
             <circle cx={s.x} cy={s.y} r={22} fill="transparent" />
-            <circle cx={s.x} cy={s.y} r={isSel ? 12 : 9} fill={colour} stroke="var(--c-surface)" strokeWidth={3} />
-            {isSel && <circle cx={s.x} cy={s.y} r={18} fill="none" stroke={colour} strokeWidth={2} />}
-            <text x={s.x} y={s.y - 22} textAnchor="middle" fontSize={13} fontWeight={isSel ? 700 : 500} fill="var(--c-text)">
+            <circle cx={s.x} cy={s.y} r={isSel ? 14 : 11} fill={colour} stroke="var(--c-surface)" strokeWidth={3} />
+            {isSel && <circle cx={s.x} cy={s.y} r={21} fill="none" stroke={colour} strokeWidth={2} />}
+            <text x={s.x} y={s.y - 26} textAnchor="middle" fontSize={20} fontWeight={isSel ? 700 : 500} fill="var(--c-text)">
               {signed(net)}
             </text>
           </g>
         );
       })}
 
-      <text x={790} y={470} textAnchor="end" fontSize={12} fill="var(--c-muted)">
+      <text x={790} y={470} textAnchor="end" fontSize={16} fill="var(--c-muted)">
         Schematic · not to scale
       </text>
     </svg>
