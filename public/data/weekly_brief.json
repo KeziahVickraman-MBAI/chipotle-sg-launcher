@@ -1,0 +1,46 @@
+{
+  "week_start": "2027-05-17",
+  "week_end": "2027-05-23",
+  "headline": "Buzz is on the Sambal Chicken Bowl; repeat visits are on the Barbacoa Bowl.",
+  "evidence": [
+    {
+      "label": "Barbacoa Bowl 21-day return",
+      "value": 0.5448,
+      "format": "pct"
+    },
+    {
+      "label": "Sambal Chicken Bowl 21-day return",
+      "value": 0.1952,
+      "format": "pct"
+    },
+    {
+      "label": "Overall 21-day return",
+      "value": 0.3475,
+      "format": "pct"
+    },
+    {
+      "label": "Comments this week",
+      "value": 32,
+      "format": "int"
+    }
+  ],
+  "analyst": {
+    "title": "Analyst view",
+    "points": [
+      "Sambal Chicken Bowl is in 19% of first orders but only 20% of those customers come back within 21 days.",
+      "Barbacoa Bowl is in just 6% of first orders, yet 54% of customers who start with it return (n=279).",
+      "Social buzz follows trial, not loyalty: Sambal Chicken Bowl has 69 comments vs 21 for Barbacoa Bowl."
+    ],
+    "recommendation": "Keep Sambal Chicken Bowl as the acquisition hook, and put sampling and menu-board space behind Barbacoa Bowl to convert first visits into regulars."
+  },
+  "challenger": {
+    "title": "Challenger view",
+    "points": [
+      "First item is descriptive, not causal: customers who choose a pricier main may simply be more committed diners.",
+      "Some of the effect is who orders it: taste-of-home customers return at 77% on Barbacoa Bowl, so the segment mix matters.",
+      "Tourists return at only 12% overall; an airport store will always look weak on repeat visits, whatever is on the menu.",
+      "Comment volume is not sentiment, and these comments are synthetic."
+    ],
+    "recommendation": "Run a two-week sampling test at the counter before moving menu-board space, and read the result by segment."
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "data_start": "2027-03-01",
+  "data_end": "2027-05-23",
+  "return_window_days": 21,
+  "eligibility_cutoff": "2027-05-02",
+  "customers": 5763,
+  "orders": 12962,
+  "eligible_customers": 4533,
+  "overall_return_rate": 0.3475,
+  "channels": [
+    {
+      "channel": "in_store",
+      "orders": 8091,
+      "share": 0.6242
+    },
+    {
+      "channel": "app_pickup",
+      "orders": 3453,
+      "share": 0.2664
+    },
+    {
+      "channel": "delivery",
+      "orders": 1418,
+      "share": 0.1094
+    }
+  ],
+  "segments": [
+    {
+      "id": "taste_of_home",
+      "label": "Taste of home",
+      "customers": 873,
+      "share": 0.1515,
+      "eligible": 698,
+      "return_rate": 0.5473
+    },
+    {
+      "id": "newcomer",
+      "label": "Newcomer",
+      "customers": 3606,
+      "share": 0.6257,
+      "eligible": 2831,
+      "return_rate": 0.379
+    },
+    {
+      "id": "tourist",
+      "label": "Tourist",
+      "customers": 1284,
+      "share": 0.2228,
+      "eligible": 1004,
+      "return_rate": 0.1195
+    }
+  ],
+  "roles": {
+    "hidden_favourite": {
+      "item": "Barbacoa Bowl",
+      "trial_share": 0.0635,
+      "return_rate": 0.5448,
+      "n_eligible": 279
+    },
+    "door_opener": {
+      "item": "Sambal Chicken Bowl",
+      "trial_share": 0.1858,
+      "return_rate": 0.1952,
+      "n_eligible": 799
+    },
+    "keeper": {
+      "item": "Chicken Burrito Bowl",
+      "trial_share": 0.2745,
+      "return_rate": 0.4787,
+      "n_eligible": 1103
+    }
+  },
+  "top_side": {
+    "item": "Chips & Guacamole",
+    "trial_share": 0.5331
+  }
+}

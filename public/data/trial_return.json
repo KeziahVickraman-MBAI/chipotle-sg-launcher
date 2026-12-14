@@ -1,0 +1,549 @@
+{
+  "small_sample_n": 50,
+  "axis": {
+    "x_max": 0.3,
+    "y_max": 0.8
+  },
+  "segments": [
+    {
+      "id": "all",
+      "label": "All customers",
+      "customers": 5763,
+      "eligible": 4533,
+      "returned": 1575,
+      "return_rate": 0.3475,
+      "thresholds": {
+        "trial_share": 0.1064,
+        "return_rate": 0.3475
+      },
+      "hidden_favourite": "Barbacoa Bowl",
+      "items": [
+        {
+          "item": "Chicken Burrito Bowl",
+          "category": "main",
+          "is_localised": false,
+          "first_orders_with_item": 1582,
+          "trial_share": 0.2745,
+          "n_eligible": 1103,
+          "returned": 528,
+          "return_rate": 0.4787,
+          "small_sample": false,
+          "quadrant": "keeper"
+        },
+        {
+          "item": "Steak Burrito",
+          "category": "main",
+          "is_localised": false,
+          "first_orders_with_item": 883,
+          "trial_share": 0.1532,
+          "n_eligible": 683,
+          "returned": 291,
+          "return_rate": 0.4261,
+          "small_sample": false,
+          "quadrant": "keeper"
+        },
+        {
+          "item": "Barbacoa Bowl",
+          "category": "main",
+          "is_localised": false,
+          "first_orders_with_item": 366,
+          "trial_share": 0.0635,
+          "n_eligible": 279,
+          "returned": 152,
+          "return_rate": 0.5448,
+          "small_sample": false,
+          "quadrant": "hidden_favourite"
+        },
+        {
+          "item": "Chicken Burrito",
+          "category": "main",
+          "is_localised": false,
+          "first_orders_with_item": 893,
+          "trial_share": 0.155,
+          "n_eligible": 587,
+          "returned": 157,
+          "return_rate": 0.2675,
+          "small_sample": false,
+          "quadrant": "door_opener"
+        },
+        {
+          "item": "Sambal Chicken Bowl",
+          "category": "main",
+          "is_localised": true,
+          "first_orders_with_item": 1071,
+          "trial_share": 0.1858,
+          "n_eligible": 799,
+          "returned": 156,
+          "return_rate": 0.1952,
+          "small_sample": false,
+          "quadrant": "door_opener"
+        },
+        {
+          "item": "Quesadilla",
+          "category": "main",
+          "is_localised": false,
+          "first_orders_with_item": 613,
+          "trial_share": 0.1064,
+          "n_eligible": 383,
+          "returned": 82,
+          "return_rate": 0.2141,
+          "small_sample": false,
+          "quadrant": "fading"
+        },
+        {
+          "item": "Carnitas Tacos",
+          "category": "main",
+          "is_localised": false,
+          "first_orders_with_item": 427,
+          "trial_share": 0.0741,
+          "n_eligible": 299,
+          "returned": 110,
+          "return_rate": 0.3679,
+          "small_sample": false,
+          "quadrant": "hidden_favourite"
+        },
+        {
+          "item": "Sofritas Bowl",
+          "category": "main",
+          "is_localised": false,
+          "first_orders_with_item": 316,
+          "trial_share": 0.0548,
+          "n_eligible": 202,
+          "returned": 41,
+          "return_rate": 0.203,
+          "small_sample": false,
+          "quadrant": "fading"
+        },
+        {
+          "item": "Burrito Salad",
+          "category": "main",
+          "is_localised": false,
+          "first_orders_with_item": 327,
+          "trial_share": 0.0567,
+          "n_eligible": 198,
+          "returned": 58,
+          "return_rate": 0.2929,
+          "small_sample": false,
+          "quadrant": "fading"
+        },
+        {
+          "item": "Chips & Guacamole",
+          "category": "side",
+          "is_localised": false,
+          "first_orders_with_item": 3072,
+          "trial_share": 0.5331,
+          "n_eligible": null,
+          "returned": null,
+          "return_rate": null,
+          "small_sample": false,
+          "quadrant": null
+        }
+      ]
+    },
+    {
+      "id": "taste_of_home",
+      "label": "Taste of home",
+      "customers": 873,
+      "eligible": 698,
+      "returned": 382,
+      "return_rate": 0.5473,
+      "thresholds": {
+        "trial_share": 0.1054,
+        "return_rate": 0.5473
+      },
+      "hidden_favourite": "Barbacoa Bowl",
+      "items": [
+        {
+          "item": "Chicken Burrito Bowl",
+          "category": "main",
+          "is_localised": false,
+          "first_orders_with_item": 216,
+          "trial_share": 0.2474,
+          "n_eligible": 147,
+          "returned": 98,
+          "return_rate": 0.6667,
+          "small_sample": false,
+          "quadrant": "keeper"
+        },
+        {
+          "item": "Steak Burrito",
+          "category": "main",
+          "is_localised": false,
+          "first_orders_with_item": 170,
+          "trial_share": 0.1947,
+          "n_eligible": 135,
+          "returned": 92,
+          "return_rate": 0.6815,
+          "small_sample": false,
+          "quadrant": "keeper"
+        },
+        {
+          "item": "Barbacoa Bowl",
+          "category": "main",
+          "is_localised": false,
+          "first_orders_with_item": 92,
+          "trial_share": 0.1054,
+          "n_eligible": 73,
+          "returned": 56,
+          "return_rate": 0.7671,
+          "small_sample": false,
+          "quadrant": "hidden_favourite"
+        },
+        {
+          "item": "Chicken Burrito",
+          "category": "main",
+          "is_localised": false,
+          "first_orders_with_item": 150,
+          "trial_share": 0.1718,
+          "n_eligible": 96,
+          "returned": 40,
+          "return_rate": 0.4167,
+          "small_sample": false,
+          "quadrant": "door_opener"
+        },
+        {
+          "item": "Sambal Chicken Bowl",
+          "category": "main",
+          "is_localised": true,
+          "first_orders_with_item": 100,
+          "trial_share": 0.1145,
+          "n_eligible": 78,
+          "returned": 21,
+          "return_rate": 0.2692,
+          "small_sample": false,
+          "quadrant": "door_opener"
+        },
+        {
+          "item": "Quesadilla",
+          "category": "main",
+          "is_localised": false,
+          "first_orders_with_item": 50,
+          "trial_share": 0.0573,
+          "n_eligible": 33,
+          "returned": 11,
+          "return_rate": 0.3333,
+          "small_sample": true,
+          "quadrant": "fading"
+        },
+        {
+          "item": "Carnitas Tacos",
+          "category": "main",
+          "is_localised": false,
+          "first_orders_with_item": 87,
+          "trial_share": 0.0997,
+          "n_eligible": 66,
+          "returned": 36,
+          "return_rate": 0.5455,
+          "small_sample": false,
+          "quadrant": "fading"
+        },
+        {
+          "item": "Sofritas Bowl",
+          "category": "main",
+          "is_localised": false,
+          "first_orders_with_item": 54,
+          "trial_share": 0.0619,
+          "n_eligible": 36,
+          "returned": 14,
+          "return_rate": 0.3889,
+          "small_sample": true,
+          "quadrant": "fading"
+        },
+        {
+          "item": "Burrito Salad",
+          "category": "main",
+          "is_localised": false,
+          "first_orders_with_item": 58,
+          "trial_share": 0.0664,
+          "n_eligible": 34,
+          "returned": 14,
+          "return_rate": 0.4118,
+          "small_sample": true,
+          "quadrant": "fading"
+        },
+        {
+          "item": "Chips & Guacamole",
+          "category": "side",
+          "is_localised": false,
+          "first_orders_with_item": 417,
+          "trial_share": 0.4777,
+          "n_eligible": null,
+          "returned": null,
+          "return_rate": null,
+          "small_sample": false,
+          "quadrant": null
+        }
+      ]
+    },
+    {
+      "id": "newcomer",
+      "label": "Newcomer",
+      "customers": 3606,
+      "eligible": 2831,
+      "returned": 1073,
+      "return_rate": 0.379,
+      "thresholds": {
+        "trial_share": 0.1231,
+        "return_rate": 0.379
+      },
+      "hidden_favourite": "Barbacoa Bowl",
+      "items": [
+        {
+          "item": "Chicken Burrito Bowl",
+          "category": "main",
+          "is_localised": false,
+          "first_orders_with_item": 1033,
+          "trial_share": 0.2865,
+          "n_eligible": 730,
+          "returned": 389,
+          "return_rate": 0.5329,
+          "small_sample": false,
+          "quadrant": "keeper"
+        },
+        {
+          "item": "Steak Burrito",
+          "category": "main",
+          "is_localised": false,
+          "first_orders_with_item": 444,
+          "trial_share": 0.1231,
+          "n_eligible": 344,
+          "returned": 171,
+          "return_rate": 0.4971,
+          "small_sample": false,
+          "quadrant": "hidden_favourite"
+        },
+        {
+          "item": "Barbacoa Bowl",
+          "category": "main",
+          "is_localised": false,
+          "first_orders_with_item": 157,
+          "trial_share": 0.0435,
+          "n_eligible": 125,
+          "returned": 82,
+          "return_rate": 0.656,
+          "small_sample": false,
+          "quadrant": "hidden_favourite"
+        },
+        {
+          "item": "Chicken Burrito",
+          "category": "main",
+          "is_localised": false,
+          "first_orders_with_item": 503,
+          "trial_share": 0.1395,
+          "n_eligible": 330,
+          "returned": 108,
+          "return_rate": 0.3273,
+          "small_sample": false,
+          "quadrant": "door_opener"
+        },
+        {
+          "item": "Sambal Chicken Bowl",
+          "category": "main",
+          "is_localised": true,
+          "first_orders_with_item": 809,
+          "trial_share": 0.2243,
+          "n_eligible": 596,
+          "returned": 123,
+          "return_rate": 0.2064,
+          "small_sample": false,
+          "quadrant": "door_opener"
+        },
+        {
+          "item": "Quesadilla",
+          "category": "main",
+          "is_localised": false,
+          "first_orders_with_item": 479,
+          "trial_share": 0.1328,
+          "n_eligible": 295,
+          "returned": 68,
+          "return_rate": 0.2305,
+          "small_sample": false,
+          "quadrant": "door_opener"
+        },
+        {
+          "item": "Carnitas Tacos",
+          "category": "main",
+          "is_localised": false,
+          "first_orders_with_item": 244,
+          "trial_share": 0.0677,
+          "n_eligible": 166,
+          "returned": 66,
+          "return_rate": 0.3976,
+          "small_sample": false,
+          "quadrant": "hidden_favourite"
+        },
+        {
+          "item": "Sofritas Bowl",
+          "category": "main",
+          "is_localised": false,
+          "first_orders_with_item": 181,
+          "trial_share": 0.0502,
+          "n_eligible": 115,
+          "returned": 27,
+          "return_rate": 0.2348,
+          "small_sample": false,
+          "quadrant": "fading"
+        },
+        {
+          "item": "Burrito Salad",
+          "category": "main",
+          "is_localised": false,
+          "first_orders_with_item": 215,
+          "trial_share": 0.0596,
+          "n_eligible": 130,
+          "returned": 39,
+          "return_rate": 0.3,
+          "small_sample": false,
+          "quadrant": "fading"
+        },
+        {
+          "item": "Chips & Guacamole",
+          "category": "side",
+          "is_localised": false,
+          "first_orders_with_item": 2100,
+          "trial_share": 0.5824,
+          "n_eligible": null,
+          "returned": null,
+          "return_rate": null,
+          "small_sample": false,
+          "quadrant": null
+        }
+      ]
+    },
+    {
+      "id": "tourist",
+      "label": "Tourist",
+      "customers": 1284,
+      "eligible": 1004,
+      "returned": 120,
+      "return_rate": 0.1195,
+      "thresholds": {
+        "trial_share": 0.0911,
+        "return_rate": 0.1195
+      },
+      "hidden_favourite": "Barbacoa Bowl",
+      "items": [
+        {
+          "item": "Chicken Burrito Bowl",
+          "category": "main",
+          "is_localised": false,
+          "first_orders_with_item": 333,
+          "trial_share": 0.2593,
+          "n_eligible": 226,
+          "returned": 41,
+          "return_rate": 0.1814,
+          "small_sample": false,
+          "quadrant": "keeper"
+        },
+        {
+          "item": "Steak Burrito",
+          "category": "main",
+          "is_localised": false,
+          "first_orders_with_item": 269,
+          "trial_share": 0.2095,
+          "n_eligible": 204,
+          "returned": 28,
+          "return_rate": 0.1373,
+          "small_sample": false,
+          "quadrant": "keeper"
+        },
+        {
+          "item": "Barbacoa Bowl",
+          "category": "main",
+          "is_localised": false,
+          "first_orders_with_item": 117,
+          "trial_share": 0.0911,
+          "n_eligible": 81,
+          "returned": 14,
+          "return_rate": 0.1728,
+          "small_sample": false,
+          "quadrant": "hidden_favourite"
+        },
+        {
+          "item": "Chicken Burrito",
+          "category": "main",
+          "is_localised": false,
+          "first_orders_with_item": 240,
+          "trial_share": 0.1869,
+          "n_eligible": 161,
+          "returned": 9,
+          "return_rate": 0.0559,
+          "small_sample": false,
+          "quadrant": "door_opener"
+        },
+        {
+          "item": "Sambal Chicken Bowl",
+          "category": "main",
+          "is_localised": true,
+          "first_orders_with_item": 162,
+          "trial_share": 0.1262,
+          "n_eligible": 125,
+          "returned": 12,
+          "return_rate": 0.096,
+          "small_sample": false,
+          "quadrant": "door_opener"
+        },
+        {
+          "item": "Quesadilla",
+          "category": "main",
+          "is_localised": false,
+          "first_orders_with_item": 84,
+          "trial_share": 0.0654,
+          "n_eligible": 55,
+          "returned": 3,
+          "return_rate": 0.0545,
+          "small_sample": false,
+          "quadrant": "fading"
+        },
+        {
+          "item": "Carnitas Tacos",
+          "category": "main",
+          "is_localised": false,
+          "first_orders_with_item": 96,
+          "trial_share": 0.0748,
+          "n_eligible": 67,
+          "returned": 8,
+          "return_rate": 0.1194,
+          "small_sample": false,
+          "quadrant": "fading"
+        },
+        {
+          "item": "Sofritas Bowl",
+          "category": "main",
+          "is_localised": false,
+          "first_orders_with_item": 81,
+          "trial_share": 0.0631,
+          "n_eligible": 51,
+          "returned": 0,
+          "return_rate": 0.0,
+          "small_sample": false,
+          "quadrant": "fading"
+        },
+        {
+          "item": "Burrito Salad",
+          "category": "main",
+          "is_localised": false,
+          "first_orders_with_item": 54,
+          "trial_share": 0.0421,
+          "n_eligible": 34,
+          "returned": 5,
+          "return_rate": 0.1471,
+          "small_sample": true,
+          "quadrant": "hidden_favourite"
+        },
+        {
+          "item": "Chips & Guacamole",
+          "category": "side",
+          "is_localised": false,
+          "first_orders_with_item": 555,
+          "trial_share": 0.4322,
+          "n_eligible": null,
+          "returned": null,
+          "return_rate": null,
+          "small_sample": false,
+          "quadrant": null
+        }
+      ]
+    }
+  ]
+}

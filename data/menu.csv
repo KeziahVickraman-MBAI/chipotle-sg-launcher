@@ -1,0 +1,11 @@
+item,category,price_sgd,is_localised
+Chicken Burrito Bowl,main,13.9,False
+Steak Burrito,main,15.9,False
+Barbacoa Bowl,main,15.9,False
+Chicken Burrito,main,13.9,False
+Sambal Chicken Bowl,main,14.9,True
+Quesadilla,main,12.9,False
+Carnitas Tacos,main,14.5,False
+Sofritas Bowl,main,13.9,False
+Burrito Salad,main,13.5,False
+Chips & Guacamole,side,6.5,False

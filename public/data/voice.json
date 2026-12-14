@@ -1,0 +1,304 @@
+{
+  "total_comments": 372,
+  "item_comments": 351,
+  "no_item_comments": 21,
+  "platforms": [
+    {
+      "platform": "TikTok",
+      "count": 200
+    },
+    {
+      "platform": "YouTube",
+      "count": 109
+    },
+    {
+      "platform": "Reddit",
+      "count": 63
+    }
+  ],
+  "tags": [
+    {
+      "id": "first_reaction",
+      "label": "First reaction",
+      "count": 246
+    },
+    {
+      "id": "return_signal",
+      "label": "Return signal",
+      "count": 84
+    },
+    {
+      "id": "price_queue",
+      "label": "Price / queue",
+      "count": 42
+    }
+  ],
+  "items": [
+    {
+      "item": "Chicken Burrito Bowl",
+      "category": "main",
+      "total": 73,
+      "buzz_share": 0.208,
+      "first_reaction": 45,
+      "return_signal": 25,
+      "price_queue": 3,
+      "return_rate": 0.4787,
+      "n_eligible": 1103
+    },
+    {
+      "item": "Sambal Chicken Bowl",
+      "category": "main",
+      "total": 69,
+      "buzz_share": 0.1966,
+      "first_reaction": 60,
+      "return_signal": 6,
+      "price_queue": 3,
+      "return_rate": 0.1952,
+      "n_eligible": 799
+    },
+    {
+      "item": "Chips & Guacamole",
+      "category": "side",
+      "total": 49,
+      "buzz_share": 0.1396,
+      "first_reaction": 40,
+      "return_signal": 5,
+      "price_queue": 4,
+      "return_rate": null,
+      "n_eligible": null
+    },
+    {
+      "item": "Steak Burrito",
+      "category": "main",
+      "total": 49,
+      "buzz_share": 0.1396,
+      "first_reaction": 30,
+      "return_signal": 15,
+      "price_queue": 4,
+      "return_rate": 0.4261,
+      "n_eligible": 683
+    },
+    {
+      "item": "Chicken Burrito",
+      "category": "main",
+      "total": 28,
+      "buzz_share": 0.0798,
+      "first_reaction": 18,
+      "return_signal": 8,
+      "price_queue": 2,
+      "return_rate": 0.2675,
+      "n_eligible": 587
+    },
+    {
+      "item": "Quesadilla",
+      "category": "main",
+      "total": 26,
+      "buzz_share": 0.0741,
+      "first_reaction": 22,
+      "return_signal": 3,
+      "price_queue": 1,
+      "return_rate": 0.2141,
+      "n_eligible": 383
+    },
+    {
+      "item": "Barbacoa Bowl",
+      "category": "main",
+      "total": 21,
+      "buzz_share": 0.0598,
+      "first_reaction": 6,
+      "return_signal": 14,
+      "price_queue": 1,
+      "return_rate": 0.5448,
+      "n_eligible": 279
+    },
+    {
+      "item": "Carnitas Tacos",
+      "category": "main",
+      "total": 21,
+      "buzz_share": 0.0598,
+      "first_reaction": 14,
+      "return_signal": 6,
+      "price_queue": 1,
+      "return_rate": 0.3679,
+      "n_eligible": 299
+    },
+    {
+      "item": "Sofritas Bowl",
+      "category": "main",
+      "total": 8,
+      "buzz_share": 0.0228,
+      "first_reaction": 6,
+      "return_signal": 1,
+      "price_queue": 1,
+      "return_rate": 0.203,
+      "n_eligible": 202
+    },
+    {
+      "item": "Burrito Salad",
+      "category": "main",
+      "total": 7,
+      "buzz_share": 0.0199,
+      "first_reaction": 5,
+      "return_signal": 1,
+      "price_queue": 1,
+      "return_rate": 0.2929,
+      "n_eligible": 198
+    }
+  ],
+  "no_item": {
+    "first_reaction": 0,
+    "return_signal": 0,
+    "price_queue": 21
+  },
+  "weeks": [
+    {
+      "week_start": "2027-03-01",
+      "first_reaction": 29,
+      "return_signal": 10,
+      "price_queue": 4,
+      "total": 43
+    },
+    {
+      "week_start": "2027-03-08",
+      "first_reaction": 12,
+      "return_signal": 12,
+      "price_queue": 5,
+      "total": 29
+    },
+    {
+      "week_start": "2027-03-15",
+      "first_reaction": 17,
+      "return_signal": 8,
+      "price_queue": 2,
+      "total": 27
+    },
+    {
+      "week_start": "2027-03-22",
+      "first_reaction": 24,
+      "return_signal": 4,
+      "price_queue": 1,
+      "total": 29
+    },
+    {
+      "week_start": "2027-03-29",
+      "first_reaction": 22,
+      "return_signal": 6,
+      "price_queue": 4,
+      "total": 32
+    },
+    {
+      "week_start": "2027-04-05",
+      "first_reaction": 18,
+      "return_signal": 13,
+      "price_queue": 2,
+      "total": 33
+    },
+    {
+      "week_start": "2027-04-12",
+      "first_reaction": 22,
+      "return_signal": 3,
+      "price_queue": 5,
+      "total": 30
+    },
+    {
+      "week_start": "2027-04-19",
+      "first_reaction": 23,
+      "return_signal": 6,
+      "price_queue": 4,
+      "total": 33
+    },
+    {
+      "week_start": "2027-04-26",
+      "first_reaction": 16,
+      "return_signal": 2,
+      "price_queue": 4,
+      "total": 22
+    },
+    {
+      "week_start": "2027-05-03",
+      "first_reaction": 17,
+      "return_signal": 5,
+      "price_queue": 4,
+      "total": 26
+    },
+    {
+      "week_start": "2027-05-10",
+      "first_reaction": 24,
+      "return_signal": 7,
+      "price_queue": 5,
+      "total": 36
+    },
+    {
+      "week_start": "2027-05-17",
+      "first_reaction": 22,
+      "return_signal": 8,
+      "price_queue": 2,
+      "total": 32
+    }
+  ],
+  "examples": [
+    {
+      "tag": "first_reaction",
+      "item": "Sambal Chicken Bowl",
+      "platform": "TikTok",
+      "date": "2027-05-21",
+      "text": "sambal chicken bowl was so much better than i thought"
+    },
+    {
+      "tag": "first_reaction",
+      "item": "Sambal Chicken Bowl",
+      "platform": "TikTok",
+      "date": "2027-03-25",
+      "text": "never had sambal chicken bowl before, didn't expect that"
+    },
+    {
+      "tag": "first_reaction",
+      "item": "Sambal Chicken Bowl",
+      "platform": "YouTube",
+      "date": "2027-05-21",
+      "text": "tried the sambal chicken bowl because of the hype, it's decent"
+    },
+    {
+      "tag": "return_signal",
+      "item": "Sambal Chicken Bowl",
+      "platform": "YouTube",
+      "date": "2027-03-05",
+      "text": "sambal chicken bowl is the only thing i order now"
+    },
+    {
+      "tag": "return_signal",
+      "item": "Sambal Chicken Bowl",
+      "platform": "TikTok",
+      "date": "2027-04-21",
+      "text": "already back for the sambal chicken bowl again"
+    },
+    {
+      "tag": "return_signal",
+      "item": "Sambal Chicken Bowl",
+      "platform": "TikTok",
+      "date": "2027-04-14",
+      "text": "came back twice this week just for the sambal chicken bowl"
+    },
+    {
+      "tag": "price_queue",
+      "item": null,
+      "platform": "YouTube",
+      "date": "2027-04-24",
+      "text": "bit pricey for a bowl tbh"
+    },
+    {
+      "tag": "price_queue",
+      "item": null,
+      "platform": "TikTok",
+      "date": "2027-04-08",
+      "text": "queue at jewel was insane"
+    },
+    {
+      "tag": "price_queue",
+      "item": "Sambal Chicken Bowl",
+      "platform": "TikTok",
+      "date": "2027-05-08",
+      "text": "waited 25 min for my sambal chicken bowl"
+    }
+  ]
+}
