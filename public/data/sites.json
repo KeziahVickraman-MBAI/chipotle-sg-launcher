@@ -1,0 +1,91 @@
+{
+  "unit_label": "cups",
+  "unit_note": "Illustrative demand unit: bowls, burritos and tacos served per day. Hand-authored scenario values, not model output.",
+  "map": {
+    "viewBox": "0 0 800 480",
+    "island_path": "M 70 250 C 70 200 120 170 170 160 C 210 120 260 95 330 90 C 380 70 430 80 460 100 C 520 95 570 110 620 140 C 670 150 720 170 745 200 C 762 225 742 255 700 265 C 650 285 600 300 540 320 C 500 345 470 380 420 390 C 370 395 330 370 290 355 C 240 345 190 335 150 320 C 100 310 70 290 70 250 Z",
+    "labels": [
+      { "text": "Woodlands", "x": 360, "y": 118 },
+      { "text": "Jurong", "x": 150, "y": 300 },
+      { "text": "City", "x": 445, "y": 372 },
+      { "text": "Changi", "x": 715, "y": 192 }
+    ]
+  },
+  "outlets": [
+    { "id": "jewel", "name": "Jewel Changi Airport (flagship, opening 2027)", "x": 700, "y": 232 },
+    { "id": "jurong-east", "name": "Jurong East (store 2, committed)", "x": 215, "y": 285 }
+  ],
+  "clusters": [
+    { "id": "west-heartland", "label": "West heartland", "x": 240, "y": 170, "r": 55, "demand_index": 82 },
+    { "id": "cbd", "label": "CBD lunch belt", "x": 420, "y": 345, "r": 45, "demand_index": 74 },
+    { "id": "north-east", "label": "North-east new towns", "x": 555, "y": 150, "r": 40, "demand_index": 58 },
+    { "id": "east", "label": "East", "x": 630, "y": 245, "r": 36, "demand_index": 61 }
+  ],
+  "sites": [
+    {
+      "id": "jewel",
+      "name": "Jewel Changi Airport",
+      "area": "Changi",
+      "status": "flagship",
+      "x": 700,
+      "y": 232,
+      "cups_sold_per_day": 1180,
+      "cups_taken_from_nearby": 0,
+      "takes_from": [],
+      "note": "Store one. Nothing nearby to take sales from.",
+      "rationale": "Highest footfall in the scenario, plus tourist and transit visibility for a brand that is new to Singapore."
+    },
+    {
+      "id": "choa-chu-kang",
+      "name": "Choa Chu Kang cluster site",
+      "area": "Choa Chu Kang",
+      "status": "candidate",
+      "x": 240,
+      "y": 165,
+      "cups_sold_per_day": 837,
+      "cups_taken_from_nearby": 106,
+      "takes_from": ["jurong-east"],
+      "note": "Sits inside an under-served demand cluster.",
+      "rationale": "Strong heartland demand and far enough from Jurong East that most sales are new."
+    },
+    {
+      "id": "tanjong-pagar",
+      "name": "Tanjong Pagar",
+      "area": "CBD",
+      "status": "candidate",
+      "x": 430,
+      "y": 350,
+      "cups_sold_per_day": 702,
+      "cups_taken_from_nearby": 96,
+      "takes_from": ["jurong-east", "jewel"],
+      "note": "Weekday lunch crowd; quiet weekends.",
+      "rationale": "Good net new, but demand is concentrated in a two-hour lunch window, which stresses the queue."
+    },
+    {
+      "id": "punggol",
+      "name": "Punggol",
+      "area": "North-east",
+      "status": "candidate",
+      "x": 560,
+      "y": 145,
+      "cups_sold_per_day": 455,
+      "cups_taken_from_nearby": 61,
+      "takes_from": ["jewel"],
+      "note": "Young families; demand still building.",
+      "rationale": "Low cannibalisation but modest volume; a later-wave option."
+    },
+    {
+      "id": "changi-business-park",
+      "name": "Changi Business Park",
+      "area": "Changi",
+      "status": "candidate",
+      "x": 655,
+      "y": 262,
+      "cups_sold_per_day": 604,
+      "cups_taken_from_nearby": 388,
+      "takes_from": ["jewel"],
+      "note": "Beside an existing outlet (the Jewel flagship).",
+      "rationale": "Busy on paper, but most of its sales would come from customers who already go to Jewel."
+    }
+  ]
+}
