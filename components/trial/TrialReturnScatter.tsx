@@ -15,6 +15,7 @@ import {
   ReferenceLine, ReferenceArea, Tooltip,
 } from "recharts";
 import ScatterTooltip from "./ScatterTooltip";
+import ScatterDot from "./ScatterDot";
 import { QUADRANTS } from "@/lib/quadrants";
 import type { TrialItem, TrialSegment } from "@/lib/types";
 
@@ -27,7 +28,7 @@ const asPct = (v: number) => `${Math.round(v * 100)}%`;
 
 /** Evenly spaced ticks from 0 to max, e.g. ticks(0.3, 0.05) -> [0, 0.05, …, 0.3]. */
 const ticks = (max: number, step: number) =>
-  Array.from({ length: Math.round(max / step) + 1 }, (_, i) => +(i * step).toFixed(2));
+  Array.from({ length: Math.floor(max / step + 1e-9) + 1 }, (_, i) => +(i * step).toFixed(2));
 
 export default function TrialReturnScatter({ segment, axis }: Props) {
   const { thresholds, hidden_favourite } = segment;
@@ -38,40 +39,6 @@ export default function TrialReturnScatter({ segment, axis }: Props) {
   const biggest = (q: TrialItem["quadrant"]) =>
     points.filter((p) => p.quadrant === q).sort((a, b) => b.trial_share - a.trial_share)[0]?.item;
   const labelled = new Set([hidden_favourite, biggest("door_opener"), biggest("keeper")]);
-
-  // Custom dot renderer. Recharts gives us the pixel position (cx, cy) and
-  // the original data row (payload).
-  function Dot(props: unknown) {
-    const { cx = 0, cy = 0, payload } = props as { cx?: number; cy?: number; payload: TrialItem };
-    const isHero = payload.item === hidden_favourite;
-    const colour = isHero ? "var(--c-accent)" : "var(--c-primary)";
-    const r = isHero ? 9 : 6;
-    const onRight = payload.trial_share > axis.x_max * 0.5;
-    return (
-      <g>
-        {/* 2px surface-coloured ring keeps overlapping dots distinct */}
-        <circle cx={cx} cy={cy} r={r + 2} fill="var(--c-surface)" />
-        <circle
-          cx={cx} cy={cy} r={r}
-          fill={payload.small_sample ? "var(--c-surface)" : colour}
-          stroke={colour} strokeWidth={2}
-        />
-        {isHero && <circle cx={cx} cy={cy} r={r + 5} fill="none" stroke={colour} strokeWidth={1.5} />}
-        {labelled.has(payload.item) && (
-          // Points near the right edge get their label on the left so the
-          // text isn't clipped.
-          <text
-            x={onRight ? cx - r - 8 : cx + r + 8} y={cy + 4}
-            textAnchor={onRight ? "end" : "start"}
-            fontSize={12} fontWeight={isHero ? 700 : 500}
-            fill="var(--c-text)"
-          >
-            {payload.item}
-          </text>
-        )}
-      </g>
-    );
-  }
 
   // Quadrant boxes: each spans from a threshold to the axis edge.
   const tx = thresholds.trial_share;
@@ -125,7 +92,23 @@ export default function TrialReturnScatter({ segment, axis }: Props) {
           <ReferenceLine x={tx} stroke="var(--c-muted)" strokeDasharray="4 4" />
           <ReferenceLine y={ty} stroke="var(--c-muted)" strokeDasharray="4 4" />
           <Tooltip content={<ScatterTooltip />} cursor={false} />
-          <Scatter data={points} shape={Dot} isAnimationActive={false} />
+          <Scatter
+            data={points}
+            isAnimationActive={false}
+            // Recharts passes cx, cy and payload; we add the styling flags.
+            shape={(p: unknown) => {
+              const props = p as { cx?: number; cy?: number; payload?: TrialItem };
+              const item = props.payload?.item;
+              return (
+                <ScatterDot
+                  {...props}
+                  hero={item === hidden_favourite}
+                  labelled={labelled.has(item ?? null)}
+                  flipLabel={(props.payload?.trial_share ?? 0) > axis.x_max * 0.5}
+                />
+              );
+            }}
+          />
         </ScatterChart>
       </ResponsiveContainer>
     </div>

@@ -66,7 +66,7 @@ mirrors of every shape are in [`lib/types.ts`](../../lib/types.ts).
 ```jsonc
 {
   "small_sample_n": 50,
-  "axis": { "x_max": 0.3, "y_max": 0.8 },   // fixed chart domains across all segments
+  "axis": { "x_max": 0.3, "y_max": 0.9 },   // fixed chart domains across all segments (y has headroom)
   "segments": [
     {
       "id": "all",                          // all | taste_of_home | newcomer | tourist

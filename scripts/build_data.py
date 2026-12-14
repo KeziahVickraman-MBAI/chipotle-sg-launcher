@@ -291,7 +291,8 @@ def ceil05(x: float) -> float:
 main_pts = [r for s in segments for r in s["items"] if r["category"] == "main"]
 axis = {
     "x_max": ceil05(max(r["trial_share"] for r in main_pts) + 0.001),
-    "y_max": ceil05(max(r["return_rate"] or 0 for r in main_pts) + 0.001),
+    # Extra headroom on y so the top corner labels never sit on a dot.
+    "y_max": round(math.ceil((max(r["return_rate"] or 0 for r in main_pts) + 0.05) / 0.1) * 0.1, 2),
 }
 trial_return = {"small_sample_n": SMALL_N, "axis": axis, "segments": segments}
 

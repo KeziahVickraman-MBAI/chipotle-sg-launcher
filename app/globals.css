@@ -60,6 +60,11 @@
   --font-display: var(--font-newsreader);
 }
 
+/* Anchor links (#…) stop below the sticky banner + header, not under it. */
+html {
+  scroll-padding-top: 10rem;
+}
+
 body {
   background: var(--c-bg);
   color: var(--c-text);

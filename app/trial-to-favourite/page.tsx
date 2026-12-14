@@ -43,7 +43,7 @@ export default function TrialToFavouritePage() {
           last date in the data) are counted for returns: {int(summary.eligible_customers)} of {int(summary.customers)}.
         </p>
         <p>
-          <strong>Quadrant lines</strong>: the segment&apos;s median trial share across mains and the segment&apos;s overall return rate.
+          <strong>Quadrant lines</strong>: a vertical line halfway between the segment&apos;s middle main and the next most-tried one (so the top half of mains count as high trial), and the segment&apos;s overall return rate.
           The hidden favourite is the best-returning low-trial main with at least {trialReturn.small_sample_n} customers.
         </p>
         <p>

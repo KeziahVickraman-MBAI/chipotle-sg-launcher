@@ -7,13 +7,13 @@
  *   2. demand clusters (soft circles; darker = more demand)
  *   3. dashed lines from the selected site to the outlets it takes sales from
  *   4. the brand's own outlets (squares, with a name)
- *   5. site pins (focusable; click, Enter or Space selects)
+ *   5. site pins (see SitePin.tsx)
  *
  * No map tiles or external services: everything is plain SVG. On phones the
  * map keeps a minimum width and scrolls sideways so text stays readable.
  */
 import type { SitesData } from "@/lib/types";
-import { netNew, signed } from "@/lib/format";
+import SitePin from "./SitePin";
 
 type Props = {
   data: SitesData;
@@ -75,36 +75,9 @@ export default function SingaporeMap({ data, selectedId, onSelect }: Props) {
         ))}
 
         {/* 5. Site pins: net new above, short name below */}
-        {data.sites.map((s) => {
-          const isSel = s.id === selectedId;
-          const colour = s.status === "flagship" ? "var(--c-accent)" : "var(--c-primary)";
-          const net = netNew(s);
-          return (
-            <g
-              key={s.id}
-              role="button"
-              tabIndex={0}
-              aria-pressed={isSel}
-              aria-label={`${s.name}, net ${signed(net)} ${data.unit_label} per day`}
-              onClick={() => onSelect(s.id)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSelect(s.id); }
-              }}
-              className="cursor-pointer"
-            >
-              {/* invisible larger hit area for touch */}
-              <circle cx={s.x} cy={s.y} r={26} fill="transparent" />
-              <circle cx={s.x} cy={s.y} r={isSel ? 14 : 11} fill={colour} stroke="var(--c-surface)" strokeWidth={3} />
-              {isSel && <circle cx={s.x} cy={s.y} r={21} fill="none" stroke={colour} strokeWidth={2} />}
-              <text x={s.x} y={s.y - 26} textAnchor="middle" fontSize={20} fontWeight={isSel ? 700 : 600} fill="var(--c-text)">
-                {signed(net)}
-              </text>
-              <text x={s.x} y={s.y + 42} textAnchor="middle" fontSize={15} fill="var(--c-muted)">
-                {s.short}
-              </text>
-            </g>
-          );
-        })}
+        {data.sites.map((s) => (
+          <SitePin key={s.id} site={s} unitLabel={data.unit_label} selected={s.id === selectedId} onSelect={() => onSelect(s.id)} />
+        ))}
 
         <text x={790} y={470} textAnchor="end" fontSize={16} fill="var(--c-muted)">
           Schematic · not to scale

@@ -18,7 +18,7 @@
 - **Returned:** any later order with `first_ts < ts ≤ first_ts + 21 days`.
 - **Item return rate:** returned ÷ eligible, among customers whose first item is that main. Sides → `null`, never 0.
 - **Segments:** tourist = `account_region == Overseas`; taste_of_home = SG + `linked_overseas_rewards == True`; newcomer = everyone else; plus `all`.
-- **Thresholds (per segment, computed in script):** x = median trial share of the nine mains; y = the segment's overall return rate.
+- **Thresholds (per segment, computed in script):** x = midpoint between the median main's trial share and the next one up (see §15); y = the segment's overall return rate.
 - "High" = strictly above the threshold; on the line counts as low.
 - **Quadrants:** `keeper` (high/high), `door_opener` (high trial/low return), `hidden_favourite` (low/high), `fading` (low/low). Assigned in the script; UI never recomputes.
 - **Hidden favourite (per segment):** among `hidden_favourite`-quadrant mains with `n_eligible ≥ 50`, highest return rate (ties → lower trial share, then name). None → `null`; UI shows "No clear hidden favourite in this segment".
