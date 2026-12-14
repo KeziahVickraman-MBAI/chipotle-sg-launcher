@@ -9,6 +9,7 @@ import StoryNext from "@/components/layout/StoryNext";
 import StoryStep from "@/components/landing/StoryStep";
 import DecisionCard from "@/components/landing/DecisionCard";
 import StatTile from "@/components/ui/StatTile";
+import DefinitionNote from "@/components/ui/DefinitionNote";
 import { summary, sites, trialReturn } from "@/lib/data";
 import { date, int, netNew, pct, signed } from "@/lib/format";
 
@@ -19,6 +20,8 @@ export default function Home() {
   // Is the door opener a Singapore-only recipe? (read from the data, not assumed)
   const doorIsLocal =
     door !== null && trialReturn.segments[0].items.some((i) => i.item === door.item && i.is_localised);
+  const outletNames = (ids: string[]) =>
+    ids.map((id) => sites.outlets.find((o) => o.id === id)?.name ?? id).join(" and ");
   const worst = [...candidates].sort((a, b) => b.cups_taken_from_nearby - a.cups_taken_from_nearby)[0];
 
   return (
@@ -38,15 +41,15 @@ export default function Home() {
       <div className="grid gap-4 md:grid-cols-3">
         <StoryStep
           phase="Before opening"
-          title="Where to open"
+          title="Where to open next"
           figure={signed(netNew(best))}
-          figureLabel={`net new ${sites.unit_label} a day at ${best.name}`}
+          figureLabel={`net new ${sites.unit_label} a day at ${best.name}, the best site after the Jewel flagship`}
           href="/site-selector"
           linkText="Compare sites"
         >
           Count the cups a store adds, not the cups it sells. {worst.name} would sell{" "}
-          {int(worst.cups_sold_per_day)} a day but take {int(worst.cups_taken_from_nearby)} from an outlet we already
-          have: net {signed(netNew(worst))}.
+          {int(worst.cups_sold_per_day)} a day but take {int(worst.cups_taken_from_nearby)} from the{" "}
+          {outletNames(worst.takes_from)}: net {signed(netNew(worst))}.
         </StoryStep>
 
         <StoryStep
@@ -67,14 +70,14 @@ export default function Home() {
           phase="After opening"
           title="What brings them back"
           figure={hero !== null ? pct(hero.return_rate) : "n/a"}
-          figureLabel={hero !== null ? `return within 21 days after starting with the ${hero.item}` : "no clear hidden favourite"}
+          figureLabel={hero !== null ? `of customers whose first main was the ${hero.item} return within 21 days` : "no clear hidden favourite"}
           href="/voice-of-customer"
           linkText="Hear what people say"
         >
           {hero !== null && door !== null && (
             <>
               That compares with {pct(door.return_rate)} for the {door.item} and {pct(summary.overall_return_rate)} overall.
-              The {hero.item} is the hidden favourite: few try it, most who do come back.
+              The {hero.item} is the hidden favourite: few try it, and more than half of those who start with it come back.
             </>
           )}
         </StoryStep>
@@ -90,6 +93,19 @@ export default function Home() {
         <StatTile label="Eligible for return check" value={int(summary.eligible_customers)} hint={`first visit on or before ${date(summary.eligibility_cutoff)}`} />
         <StatTile label="Overall 21-day return" value={pct(summary.overall_return_rate)} />
       </div>
+
+      <DefinitionNote title="Definitions">
+        <p><strong>Trial share</strong>: share of customers&apos; first orders that include the item.</p>
+        <p>
+          <strong>21-day return</strong>: share of customers who ordered again within 21 days of their first order,
+          grouped by their first main (the most expensive main in that order).
+        </p>
+        <p>
+          <strong>Eligible</strong>: only customers whose first visit was on or before {date(summary.eligibility_cutoff)},
+          21 days before the last date in the data, count toward return rates.
+        </p>
+        <p><strong>Net new</strong>: cups a site sells minus cups it takes from our own nearby outlets. Site figures are hand-authored scenario values.</p>
+      </DefinitionNote>
 
       <StoryNext current="/" />
     </>

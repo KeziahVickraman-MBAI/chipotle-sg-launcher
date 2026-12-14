@@ -1,15 +1,15 @@
-"use client";
 /**
  * BuzzVsReturnChart — does online buzz predict who comes back?
  *
- * Two side-by-side bar panels share the same item order:
- *   left  = buzz share (item's share of all comments that name an item)
- *   right = 21-day return rate (from the order data)
- * They are separate panels on purpose: the two numbers measure different
- * things, so they should not share one axis.
- * The hidden favourite is drawn in the accent colour in both panels.
+ * One row per main, three bar columns, each on its own 0–max scale:
+ *   Buzz share          the item's share of all comments that name an item
+ *   Return-signal share of the item's own comments, how many say "came back"
+ *   21-day return       the real return rate from the order data
+ * Built with plain HTML + CSS widths (no chart library): it's really a table
+ * with bars in it, so it stays readable on phones and for screen readers.
+ * The hidden favourite row is highlighted.
  */
-import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, Cell, LabelList } from "recharts";
+import { pct } from "@/lib/format";
 import type { VoiceItem } from "@/lib/types";
 
 type Props = {
@@ -17,50 +17,66 @@ type Props = {
   hiddenFavourite: string | null;
 };
 
-const asPct = (v: unknown) => (typeof v === "number" ? `${Math.round(v * 100)}%` : "");
+type Key = "buzz_share" | "return_signal_share" | "return_rate";
+
+const COLUMNS: { key: Key; label: string; colour: string }[] = [
+  { key: "buzz_share", label: "Buzz share", colour: "var(--c-series-2)" },
+  { key: "return_signal_share", label: "Return-signal share", colour: "var(--c-accent)" },
+  { key: "return_rate", label: "Actual 21-day return", colour: "var(--c-primary)" },
+];
 
 export default function BuzzVsReturnChart({ items, hiddenFavourite }: Props) {
-  // Mains only (the side has no return rate), sorted by buzz.
+  // Mains only (the side has no return rate), most-discussed first.
   const rows = items
-    .filter((i) => i.category === "main" && i.return_rate !== null && i.buzz_share !== null)
+    .filter((i) => i.category === "main" && i.return_rate !== null)
     .sort((a, b) => (b.buzz_share ?? 0) - (a.buzz_share ?? 0));
-  const height = rows.length * 34 + 40;
 
-  const panel = (key: "buzz_share" | "return_rate", title: string, colour: string, showNames: boolean) => (
-    <div>
-      <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-muted">{title}</h3>
-      <div style={{ height }}>
-        <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={rows} layout="vertical" margin={{ top: 4, right: 40, bottom: 4, left: 0 }} barCategoryGap={8}>
-            <XAxis type="number" domain={[0, "dataMax"]} hide />
-            <YAxis
-              type="category" dataKey="item" hide={!showNames} width={showNames ? 160 : 0}
-              tick={{ fill: "var(--c-text)", fontSize: 12 }} stroke="var(--c-border)"
-            />
-            <Tooltip
-              cursor={{ fill: "var(--c-quad)" }}
-              formatter={(v) => asPct(v)}
-              contentStyle={{ background: "var(--c-surface)", border: "1px solid var(--c-border)", borderRadius: 6, fontSize: 12 }}
-              labelStyle={{ color: "var(--c-text)", fontWeight: 600 }}
-              itemStyle={{ color: "var(--c-text)" }}
-            />
-            <Bar dataKey={key} name={title} radius={[0, 4, 4, 0]} isAnimationActive={false}>
-              {rows.map((r) => (
-                <Cell key={r.item} fill={r.item === hiddenFavourite ? "var(--c-accent)" : colour} />
-              ))}
-              {/* Direct value labels: text colour, not the bar colour */}
-              <LabelList dataKey={key} position="right" formatter={asPct} fill="var(--c-text)" fontSize={12} />
-            </Bar>
-          </BarChart>
-        </ResponsiveContainer>
-      </div>
-    </div>
-  );
+  // Each column gets its own scale: the longest bar fills the cell.
+  const max = (k: Key) => Math.max(...rows.map((r) => r[k] ?? 0)) || 1;
+  const maxes = Object.fromEntries(COLUMNS.map((c) => [c.key, max(c.key)])) as Record<Key, number>;
 
   return (
-    <div className="grid grid-cols-[1.35fr_1fr] gap-2 sm:gap-6">
-      {panel("buzz_share", "Buzz share", "var(--c-series-2)", true)}
-      {panel("return_rate", "21-day return", "var(--c-primary)", false)}
+    <div className="overflow-x-auto">
+      <table className="w-full min-w-[520px] text-left text-sm">
+        <caption className="sr-only">Buzz share, return-signal share and actual 21-day return by main</caption>
+        <thead className="text-xs uppercase tracking-wide text-muted">
+          <tr>
+            <th scope="col" className="pb-2 pr-3 font-medium">Item</th>
+            {COLUMNS.map((c) => (
+              <th key={c.key} scope="col" className="pb-2 pr-3 font-medium">{c.label}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody className="tabular">
+          {rows.map((r) => {
+            const hero = r.item === hiddenFavourite;
+            return (
+              <tr key={r.item} className={hero ? "bg-banner" : undefined}>
+                <th scope="row" className={`py-1.5 pl-1 pr-3 ${hero ? "font-semibold text-accent" : "font-medium"}`}>
+                  {r.item}
+                </th>
+                {COLUMNS.map((c) => {
+                  const v = r[c.key];
+                  return (
+                    <td key={c.key} className="w-1/4 py-1.5 pr-3">
+                      <div className="flex items-center gap-2">
+                        {/* The bar: width is the value relative to the column's max */}
+                        <div className="h-3 flex-1">
+                          <div
+                            className="h-full rounded-r"
+                            style={{ width: `${((v ?? 0) / maxes[c.key]) * 100}%`, background: c.colour }}
+                          />
+                        </div>
+                        <span className="w-9 text-right text-xs">{pct(v)}</span>
+                      </div>
+                    </td>
+                  );
+                })}
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
     </div>
   );
 }

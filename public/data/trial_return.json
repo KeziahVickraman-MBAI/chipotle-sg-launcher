@@ -13,7 +13,7 @@
       "returned": 1575,
       "return_rate": 0.3475,
       "thresholds": {
-        "trial_share": 0.1064,
+        "trial_share": 0.1298,
         "return_rate": 0.3475
       },
       "hidden_favourite": "Barbacoa Bowl",
@@ -148,7 +148,7 @@
       "returned": 382,
       "return_rate": 0.5473,
       "thresholds": {
-        "trial_share": 0.1054,
+        "trial_share": 0.11,
         "return_rate": 0.5473
       },
       "hidden_favourite": "Barbacoa Bowl",
@@ -283,7 +283,7 @@
       "returned": 1073,
       "return_rate": 0.379,
       "thresholds": {
-        "trial_share": 0.1231,
+        "trial_share": 0.128,
         "return_rate": 0.379
       },
       "hidden_favourite": "Barbacoa Bowl",
@@ -418,7 +418,7 @@
       "returned": 120,
       "return_rate": 0.1195,
       "thresholds": {
-        "trial_share": 0.0911,
+        "trial_share": 0.1086,
         "return_rate": 0.1195
       },
       "hidden_favourite": "Barbacoa Bowl",

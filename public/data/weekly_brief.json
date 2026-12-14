@@ -1,20 +1,20 @@
 {
   "week_start": "2027-05-17",
   "week_end": "2027-05-23",
-  "headline": "Buzz is on the Sambal Chicken Bowl; repeat visits are on the Barbacoa Bowl.",
+  "headline": "First-try buzz is on the Sambal Chicken Bowl; repeat visits are on the Barbacoa Bowl.",
   "evidence": [
     {
-      "label": "Barbacoa Bowl 21-day return",
+      "label": "Barbacoa Bowl 21-day return, since opening",
       "value": 0.5448,
       "format": "pct"
     },
     {
-      "label": "Sambal Chicken Bowl 21-day return",
+      "label": "Sambal Chicken Bowl 21-day return, since opening",
       "value": 0.1952,
       "format": "pct"
     },
     {
-      "label": "Overall 21-day return",
+      "label": "Overall 21-day return, since opening",
       "value": 0.3475,
       "format": "pct"
     },
@@ -27,9 +27,9 @@
   "analyst": {
     "title": "Analyst view",
     "points": [
-      "Sambal Chicken Bowl is in 19% of first orders but only 20% of those customers come back within 21 days.",
-      "Barbacoa Bowl is in just 6% of first orders, yet 54% of customers who start with it return (n=279).",
-      "Social buzz follows trial, not loyalty: Sambal Chicken Bowl has 69 comments vs 21 for Barbacoa Bowl."
+      "Sambal Chicken Bowl is in 19% of first orders, but only 20% of customers whose first main it was come back within 21 days.",
+      "Barbacoa Bowl is in 6% of first orders, yet 54% of customers whose first main it was return (n=279).",
+      "Comment volume follows trial; the type of comment follows loyalty: 67% of Barbacoa Bowl comments are return signals vs 9% for Sambal Chicken Bowl."
     ],
     "recommendation": "Keep Sambal Chicken Bowl as the acquisition hook, and put sampling and menu-board space behind Barbacoa Bowl to convert first visits into regulars."
   },

@@ -17,9 +17,9 @@ is never named, and no brand assets are used.
 | 4 | **Voice of Customer** (`/voice-of-customer`) | Does online buzz match behaviour? | Social comments tagged as first reaction, return signal or price/queue, counted per item. A buzz-vs-return comparison, then a weekly brief with an analyst view, a challenger view and Approve / Reject buttons. The buttons only change local state. |
 
 **Headline finding (synthetic data):**
-- The **Sambal Chicken Bowl** (a local recipe) is the door opener: it is in 19% of first orders, but only 20% of those customers return within 21 days.
-- The **Barbacoa Bowl** is the hidden favourite: it is in only 6% of first orders, yet 54% of those customers return.
-- Buzz follows trial, not loyalty.
+- The **Sambal Chicken Bowl** (a local recipe) is the door opener: it is in 19% of first orders, but only 20% of customers whose first main it was return within 21 days.
+- The **Barbacoa Bowl** is the hidden favourite: it is in 6% of first orders, yet 54% of customers whose first main it was return.
+- Comment volume follows trial. The type of comment follows loyalty: 67% of Barbacoa comments are return signals, against 9% for Sambal.
 
 ## Run it locally
 
@@ -72,10 +72,10 @@ and typed in [`lib/types.ts`](lib/types.ts).
 |---|---|
 | First item | The most expensive main in a customer's first order. Ties go to the item listed first. |
 | Trial share | Share of first orders that contain the item. |
-| Returned | Placed another order within 21 days of the first. |
+| Returned | Placed another order within 21 days (21 × 24 h) of the first. |
 | Eligible | First visit at least 21 days before the last date in the data (4,533 of 5,763 customers). Only eligible customers count toward return rates. |
 | Segments | **tourist** = account region Overseas · **taste of home** = SG account with linked overseas rewards · **newcomer** = everyone else |
-| Quadrant lines | Per segment: the median trial share of mains, and the segment's overall return rate. |
+| Quadrant lines | Per segment: the middle of the mains' trial shares (top half = high trial), and the segment's overall return rate. |
 | Hidden favourite | The low-trial, high-return main with the best return rate and at least 50 customers. |
 
 **Limitations:**
@@ -88,8 +88,10 @@ and typed in [`lib/types.ts`](lib/types.ts).
 
 1. Push this repo to GitHub (already done for `main`).
 2. In Vercel: **Add New → Project → Import** the GitHub repository.
-3. Keep every default (framework preset **Next.js**, no build settings, **no
-   environment variables**) and click **Deploy**.
+3. Set **Project Name** to `firstfold-launcher`. Vercel defaults to the repo
+   name, and the deployment URL should not carry a real brand's name.
+4. Keep every other default (framework preset **Next.js**, no build settings,
+   **no environment variables**) and click **Deploy**.
 
 That's it: all pages are pre-rendered static HTML.
 
@@ -115,7 +117,7 @@ app/                     pages (App Router) + api/social route
   voice-of-customer/     4 · Voice of Customer
 components/
   layout/                banner, header, nav, theme toggle, footer, page intro
-  ui/                    Card, StatTile, Badge, SegmentToggle, ChartFrame, ...
+  ui/                    StatTile, Badge, SegmentToggle, ChartFrame, ...
   landing/ sites/ trial/ voice/   page-specific pieces
 lib/
   data.ts                typed imports of the JSON files
@@ -150,12 +152,12 @@ Every component opens with a comment explaining what it does and why.
   - a landing page that tells the story from the computed numbers;
   - a site selector with an interactive schematic map, where map pins and site cards stay in sync;
   - a trial-vs-return explorer with segment toggle, quadrant labels, a highlighted hidden favourite and a full data table;
-  - a voice-of-customer page with a tag breakdown (chart or table), a buzz-vs-return comparison, example comments and a weekly brief with local-only Approve / Reject.
+  - a voice-of-customer page with a tag breakdown (chart or table), a buzz / return-signal / actual-return comparison, example comments and a weekly brief with local-only Approve / Reject.
 - **Accessibility.**
   - Skip link and a single `h1` per page.
-  - Every chart has a plain-English summary and a table or legend alternative.
+  - Every chart has a plain-English summary, plus a data table (scatter, tag breakdown) or is itself a table (buzz vs return).
   - A keyboard-operable segment toggle (radio group with arrow keys) and map pins.
-  - Visible focus rings and WCAG AA text contrast in both themes.
+  - Visible focus rings. The theme's text colour pairs were checked against WCAG AA (4.5:1) in both themes.
 - **Persistent disclaimer banner** on every page, and a stubbed `/api/social`
   route ready for a future Monid key.
 

@@ -182,6 +182,8 @@ in_window = later[
 ]
 cust["returned"] = cust["customer_id"].isin(in_window["customer_id"])
 
+regions = set(cust["account_region"])
+assert regions <= {"SG", "Overseas"}, f"unexpected account_region values: {regions}"
 overseas = cust["account_region"] == "Overseas"
 linked = cust["linked_overseas_rewards"].astype(str).str.lower() == "true"
 cust["segment"] = "newcomer"
@@ -231,7 +233,12 @@ def segment_block(seg_id: str, label: str) -> dict:
         })
 
     main_rows = [r for r in rows if r["category"] == "main"]
-    x_thr = float(pd.Series([r["trial_share"] for r in main_rows]).median())
+    # x threshold: the midpoint between the item just above the median and
+    # the median item itself. Same split as "strictly above the median" (the
+    # top half of mains count as high trial) but no dot ever sits on the line.
+    shares = sorted(r["trial_share"] for r in main_rows)
+    n_high = len(shares) // 2
+    x_thr = (shares[-n_high - 1] + shares[-n_high]) / 2
     y_thr = float(seg_return)
 
     # Quadrant: "high" means strictly above the threshold.
@@ -371,6 +378,8 @@ for item in menu["item"]:
         "total": int(len(sub)),
         "buzz_share": r4(len(sub) / item_comments) if item_comments else None,
         **{t: int(counts.get(t, 0)) for t in TAG_LABELS},
+        # Of this item's comments, how many say the person came back (or will)?
+        "return_signal_share": r4(counts.get("return_signal", 0) / len(sub)) if len(sub) else None,
         "return_rate": r["return_rate"],
         "n_eligible": r["n_eligible"],
     })
@@ -385,12 +394,18 @@ for wk, g in social.groupby("week_start"):
 
 examples = []
 for tag in TAG_LABELS:
-    # Lowest comment ids first, but at most one example per item so the
-    # examples show a spread of the menu (item-less comments count as one).
+    # Pick the items most characteristic of this tag (highest share of their
+    # own comments carrying the tag, min 5 comments; item-less comments count
+    # as one group), then the lowest comment id for each of the top 3.
+    k = social["item"].fillna("(none)")
+    grp = social.assign(_k=k).groupby("_k")["tag"]
+    share = grp.apply(lambda t: (t == tag).mean())
+    share = share[grp.size() >= 5].sort_values(ascending=False, kind="mergesort")
+    order = {name: i for i, name in enumerate(share.index)}
     sub = (
-        social[social["tag"] == tag]
-        .sort_values("comment_id")
-        .assign(_k=lambda d: d["item"].fillna("(none)"))
+        social.assign(_k=k)[lambda d: (d["tag"] == tag) & d["_k"].isin(order)]
+        .assign(_rank=lambda d: d["_k"].map(order))
+        .sort_values(["_rank", "comment_id"])
         .drop_duplicates("_k")
         .head(3)
     )
@@ -465,17 +480,24 @@ toh_hf = next(
 tourist_rate = seg_by_id["tourist"]["return_rate"]
 
 if hf and door:
+    # Who leads on first-reaction comments (the "try it" buzz)?
+    fr_leader = max(
+        (r for r in voice_items if r["category"] == "main"),
+        key=lambda r: (r["first_reaction"], r["item"]),
+    )
     headline_txt = (
-        f"Buzz is on the {door['item']}; repeat visits are on the {hf['item']}."
+        f"First-try buzz is on the {fr_leader['item']}; repeat visits are on the {hf['item']}."
     )
     analyst_points = [
-        f"{door['item']} is in {pct(door['trial_share'])} of first orders but only "
-        f"{pct(door['return_rate'])} of those customers come back within {RETURN_DAYS} days.",
-        f"{hf['item']} is in just {pct(hf['trial_share'])} of first orders, yet "
-        f"{pct(hf['return_rate'])} of customers who start with it return (n={hf['n_eligible']}).",
-        f"Social buzz follows trial, not loyalty: {door['item']} has "
-        f"{voice_by_item[door['item']]['total']} comments vs "
-        f"{voice_by_item[hf['item']]['total']} for {hf['item']}.",
+        f"{door['item']} is in {pct(door['trial_share'])} of first orders, but only "
+        f"{pct(door['return_rate'])} of customers whose first main it was come back within "
+        f"{RETURN_DAYS} days.",
+        f"{hf['item']} is in {pct(hf['trial_share'])} of first orders, yet "
+        f"{pct(hf['return_rate'])} of customers whose first main it was return (n={hf['n_eligible']}).",
+        f"Comment volume follows trial; the type of comment follows loyalty: "
+        f"{pct(voice_by_item[hf['item']]['return_signal_share'])} of {hf['item']} comments are "
+        f"return signals vs {pct(voice_by_item[door['item']]['return_signal_share'])} for "
+        f"{door['item']}.",
     ]
     analyst_rec = (
         f"Keep {door['item']} as the acquisition hook, and put sampling and menu-board "
@@ -506,9 +528,9 @@ weekly_brief = {
     "headline": headline_txt,
     "evidence": [
         e for e in [
-            hf and {"label": f"{hf['item']} 21-day return", "value": hf["return_rate"], "format": "pct"},
-            door and {"label": f"{door['item']} 21-day return", "value": door["return_rate"], "format": "pct"},
-            {"label": "Overall 21-day return", "value": all_seg["return_rate"], "format": "pct"},
+            hf and {"label": f"{hf['item']} 21-day return, since opening", "value": hf["return_rate"], "format": "pct"},
+            door and {"label": f"{door['item']} 21-day return, since opening", "value": door["return_rate"], "format": "pct"},
+            {"label": "Overall 21-day return, since opening", "value": all_seg["return_rate"], "format": "pct"},
             {"label": "Comments this week", "value": last_week["total"], "format": "int"},
         ] if e
     ],

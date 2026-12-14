@@ -27,14 +27,18 @@ export default function SiteSelectorPage() {
         title="Where to open: count the cups you add, not the cups you sell"
         lede={
           <>
-            Jewel Changi Airport is store one. For the next stores, the{" "}
+            Jewel Changi Airport is store one. For the next stores:{" "}
             {best.name} sells {int(best.cups_sold_per_day)} {sites.unit_label} a day and adds{" "}
-            <strong className="text-ink">{signed(netNew(best))}</strong> net. The {busiestBeside.name} sells{" "}
-            {int(busiestBeside.cups_sold_per_day)} but takes {int(busiestBeside.cups_taken_from_nearby)} from an outlet we already
-            have, so it adds only <strong className="text-ink">{signed(netNew(busiestBeside))}</strong>.
+            <strong className="text-ink">{signed(netNew(best))}</strong> net. {busiestBeside.name} sells{" "}
+            {int(busiestBeside.cups_sold_per_day)} but takes {int(busiestBeside.cups_taken_from_nearby)} from the Jewel flagship next
+            door, so it adds only <strong className="text-ink">{signed(netNew(busiestBeside))}</strong>.
           </>
         }
       />
+
+      <p className="mb-6 text-sm text-muted">
+        <strong className="text-ink">Cups</strong> = an illustrative demand unit: bowls, burritos and tacos served per day.
+      </p>
 
       <SiteExplorer data={sites} />
 

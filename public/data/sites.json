@@ -3,17 +3,18 @@
   "unit_note": "Illustrative demand unit: bowls, burritos and tacos served per day. Hand-authored scenario values, not model output.",
   "map": {
     "viewBox": "0 0 800 480",
+    "sentosa": { "cx": 395, "cy": 420, "rx": 28, "ry": 9 },
     "island_path": "M 70 250 C 70 200 120 170 170 160 C 210 120 260 95 330 90 C 380 70 430 80 460 100 C 520 95 570 110 620 140 C 670 150 720 170 745 200 C 762 225 742 255 700 265 C 650 285 600 300 540 320 C 500 345 470 380 420 390 C 370 395 330 370 290 355 C 240 345 190 335 150 320 C 100 310 70 290 70 250 Z",
     "labels": [
       { "text": "Woodlands", "x": 395, "y": 75 },
       { "text": "Jurong", "x": 140, "y": 345 },
-      { "text": "City", "x": 480, "y": 395 },
-      { "text": "Changi", "x": 745, "y": 290 }
+      { "text": "City", "x": 545, "y": 350 },
+      { "text": "Changi", "x": 758, "y": 245 }
     ]
   },
   "outlets": [
-    { "id": "jewel", "name": "Jewel Changi Airport (flagship, opening 2027)", "x": 700, "y": 232 },
-    { "id": "jurong-east", "name": "Jurong East (store 2, committed)", "x": 215, "y": 285 }
+    { "id": "jewel", "name": "Jewel Changi Airport flagship", "short": "Jewel", "x": 700, "y": 232 },
+    { "id": "jurong-east", "name": "committed Jurong East store", "short": "Jurong East (committed)", "x": 215, "y": 285 }
   ],
   "clusters": [
     { "id": "west-heartland", "label": "West heartland", "x": 240, "y": 170, "r": 55, "demand_index": 82 },
@@ -25,6 +26,7 @@
     {
       "id": "jewel",
       "name": "Jewel Changi Airport",
+      "short": "Jewel",
       "area": "Changi",
       "status": "flagship",
       "x": 700,
@@ -38,6 +40,7 @@
     {
       "id": "choa-chu-kang",
       "name": "Choa Chu Kang cluster site",
+      "short": "Choa Chu Kang",
       "area": "Choa Chu Kang",
       "status": "candidate",
       "x": 240,
@@ -51,6 +54,7 @@
     {
       "id": "tanjong-pagar",
       "name": "Tanjong Pagar",
+      "short": "Tanjong Pagar",
       "area": "CBD",
       "status": "candidate",
       "x": 430,
@@ -64,6 +68,7 @@
     {
       "id": "punggol",
       "name": "Punggol",
+      "short": "Punggol",
       "area": "North-east",
       "status": "candidate",
       "x": 560,
@@ -77,10 +82,11 @@
     {
       "id": "changi-business-park",
       "name": "Changi Business Park",
+      "short": "Changi Biz Park",
       "area": "Changi",
       "status": "candidate",
-      "x": 655,
-      "y": 262,
+      "x": 640,
+      "y": 278,
       "cups_sold_per_day": 604,
       "cups_taken_from_nearby": 388,
       "takes_from": ["jewel"],

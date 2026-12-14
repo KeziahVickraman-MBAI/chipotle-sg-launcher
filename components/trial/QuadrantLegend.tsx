@@ -4,7 +4,7 @@
  */
 import { QUADRANTS, QUADRANT_ORDER } from "@/lib/quadrants";
 
-export default function QuadrantLegend() {
+export default function QuadrantLegend({ smallN }: { smallN: number }) {
   return (
     <div className="mt-4 grid gap-4 text-sm sm:grid-cols-2">
       <dl className="grid gap-2">
@@ -29,11 +29,11 @@ export default function QuadrantLegend() {
         </li>
         <li className="flex items-center gap-2">
           <svg width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="6" fill="var(--c-surface)" stroke="var(--c-primary)" strokeWidth="2" /></svg>
-          Hollow: small sample (fewer than 50 customers)
+          Hollow: small sample (fewer than {smallN} customers)
         </li>
         <li className="flex items-center gap-2">
           <svg width="22" height="22" aria-hidden="true"><line x1="2" y1="11" x2="20" y2="11" stroke="var(--c-muted)" strokeDasharray="4 4" /></svg>
-          Dashed lines: the segment&apos;s median trial share and average return rate
+          Dashed lines: the segment&apos;s middle trial share and average return rate
         </li>
       </ul>
     </div>

@@ -34,6 +34,14 @@ export const QUADRANTS: Record<
 /** Order used in legends: read clockwise from top-left. */
 export const QUADRANT_ORDER: Quadrant[] = ["hidden_favourite", "keeper", "door_opener", "fading"];
 
+/** Plural names for use in sentences ("Among tourists, ..."). */
+export const SEGMENT_PLURAL: Record<string, string> = {
+  all: "all customers",
+  taste_of_home: "taste-of-home customers",
+  newcomer: "newcomers",
+  tourist: "tourists",
+};
+
 export const SEGMENT_HELP: Record<string, string> = {
   all: "Every customer in the data.",
   taste_of_home: "Singapore accounts linked to overseas rewards: people who already know the brand from abroad.",

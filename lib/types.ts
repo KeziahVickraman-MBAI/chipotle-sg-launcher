@@ -89,6 +89,7 @@ export interface VoiceItem {
   first_reaction: number;
   return_signal: number;
   price_queue: number;
+  return_signal_share: number | null; // return_signal ÷ total
   return_rate: number | null;
   n_eligible: number | null;
 }
@@ -131,6 +132,7 @@ export interface WeeklyBrief {
 export interface Site {
   id: string;
   name: string;
+  short: string; // short label for the map pin
   area: string;
   status: "flagship" | "candidate";
   x: number; // position in the schematic map's SVG coordinates
@@ -147,10 +149,11 @@ export interface SitesData {
   unit_note: string;
   map: {
     viewBox: string;
+    sentosa: { cx: number; cy: number; rx: number; ry: number };
     island_path: string;
     labels: { text: string; x: number; y: number }[];
   };
-  outlets: { id: string; name: string; x: number; y: number }[];
+  outlets: { id: string; name: string; short: string; x: number; y: number }[];
   clusters: {
     id: string;
     label: string;

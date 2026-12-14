@@ -1,5 +1,5 @@
 /**
- * SiteHeader — sticky top bar: wordmark (links home), story nav, theme toggle.
+ * SiteHeader — top bar (made sticky, together with the banner, in layout.tsx): wordmark (links home), story nav, theme toggle.
  * On mobile the nav drops to its own scrollable row under the wordmark.
  */
 import Link from "next/link";
@@ -9,7 +9,7 @@ import Wordmark from "./Wordmark";
 
 export default function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur">
+    <header className="border-b border-line bg-bg/90 backdrop-blur">
       <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-6 gap-y-1 px-4 py-2 sm:px-6">
         <Link href="/" className="flex min-h-11 items-center" aria-label="Firstfold home">
           <Wordmark />

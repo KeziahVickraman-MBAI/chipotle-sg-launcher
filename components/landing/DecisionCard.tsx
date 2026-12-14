@@ -19,9 +19,9 @@ export default function DecisionCard({ roles }: { roles: Summary["roles"] }) {
             Keep the {door.item} on the poster. Put the {hero.item} in people&apos;s hands.
           </h2>
           <p className="mt-3 max-w-3xl text-muted">
-            The {door.item} gets people in ({pct(door.trial_share)} of first orders) but only {pct(door.return_rate)} come back.
-            The {hero.item} is in just {pct(hero.trial_share)} of first orders, yet {pct(hero.return_rate)} of those
-            customers return within 21 days. This week&apos;s call: shift counter sampling and menu-board space toward the{" "}
+            The {door.item} gets people in ({pct(door.trial_share)} of first orders), but only {pct(door.return_rate)} of
+            customers whose first main it was come back. The {hero.item} is in just {pct(hero.trial_share)} of first orders,
+            yet {pct(hero.return_rate)} of customers whose first main it was return within 21 days. This week&apos;s call: shift counter sampling and menu-board space toward the{" "}
             {hero.item}, or test it first?
           </p>
         </>

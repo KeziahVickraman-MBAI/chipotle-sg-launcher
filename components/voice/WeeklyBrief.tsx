@@ -37,7 +37,7 @@ export default function WeeklyBrief({ brief }: { brief: Brief }) {
   return (
     <section aria-labelledby="brief-heading" className="rounded-xl border border-line bg-bg p-5 sm:p-6">
       <p className="font-mono text-xs uppercase tracking-widest text-muted">
-        Weekly brief · {date(brief.week_start)} – {date(brief.week_end)}
+        Weekly brief · {date(brief.week_start)} – {date(brief.week_end)} · figures since opening unless noted
       </p>
       <h2 id="brief-heading" className="mt-2 font-display text-2xl font-semibold leading-snug">{brief.headline}</h2>
 

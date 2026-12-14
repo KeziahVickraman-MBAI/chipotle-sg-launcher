@@ -28,10 +28,10 @@ mirrors of every shape are in [`lib/types.ts`](../../lib/types.ts).
 | First item | The most expensive **main** in the first order. Ties go to the item listed first in `order_items.csv`. |
 | Trial share | Share of first orders in the segment that contain the item (counted once per order). |
 | Eligible | Customers whose first order is at least 21 days before the last date in the data. Only they count toward return rates. |
-| Returned | Placed another order within 21 days after their first order. |
+| Returned | Placed another order within 21 × 24 hours after their first order (timestamps compared). |
 | Item return rate | Returned ÷ eligible, among customers whose **first item** is that main. Sides: `null`. |
 | Segment | `tourist` = account region Overseas · `taste_of_home` = SG account with linked overseas rewards · `newcomer` = everyone else · `all` = everyone. |
-| Thresholds | Per segment. x = median trial share of the mains; y = the segment's overall return rate. "High" means strictly above. |
+| Thresholds | Per segment. x = midpoint between the median main's trial share and the next one above it (so the top half of mains count as high trial and no item sits on the line); y = the segment's overall return rate. "High" means strictly above. |
 | Quadrants | `keeper` high trial / high return · `door_opener` high trial / low return · `hidden_favourite` low trial / high return · `fading` low / low. |
 | Hidden favourite | The hidden-favourite-quadrant main with the highest return rate and at least 50 eligible customers. `null` if none. |
 | Small sample | Fewer than 50 eligible customers (`small_sample: true`). |
@@ -72,7 +72,7 @@ mirrors of every shape are in [`lib/types.ts`](../../lib/types.ts).
       "id": "all",                          // all | taste_of_home | newcomer | tourist
       "label": "All customers",
       "customers": 5763, "eligible": 4533, "returned": 1575, "return_rate": 0.3475,
-      "thresholds": { "trial_share": 0.1064, "return_rate": 0.3475 },
+      "thresholds": { "trial_share": 0.1298, "return_rate": 0.3475 },
       "hidden_favourite": "Barbacoa Bowl",  // string | null
       "items": [
         {
@@ -108,15 +108,16 @@ in `build_data.py`. The script fails if any comment is left untagged.
       "item": "Chicken Burrito Bowl", "category": "main", "total": 73,
       "buzz_share": 0.208,                  // total ÷ item_comments
       "first_reaction": 45, "return_signal": 25, "price_queue": 3,
+      "return_signal_share": 0.3425,        // return_signal ÷ total; null if no comments
       "return_rate": 0.4787,                // all-customer return rate; null for sides
       "n_eligible": 1103
     }
   ],
   "no_item": { "first_reaction": 0, "return_signal": 0, "price_queue": 21 },
-  "weeks": [{ "week_start": "2027-03-01", "first_reaction": 0,
-              "return_signal": 0, "price_queue": 0, "total": 0 }],   // Monday-start weeks
-  "examples": [{ "tag": "price_queue", "item": null, "platform": "TikTok",
-                 "date": "2027-04-08", "text": "queue at jewel was insane" }]  // ≤3 per tag
+  "weeks": [{ "week_start": "2027-03-01", "first_reaction": 29,
+              "return_signal": 10, "price_queue": 4, "total": 43 }],   // Monday-start weeks
+  "examples": [{ "tag": "price_queue", "item": null, "platform": "YouTube",
+                 "date": "2027-04-24", "text": "bit pricey for a bowl tbh" }]  // ≤3 per tag: items where the tag is most characteristic
 }
 ```
 
@@ -148,15 +149,18 @@ No CSV feeds this file. Edit it by hand; the script never overwrites it.
   "unit_note": "Illustrative demand unit ...",
   "map": {
     "viewBox": "0 0 800 480",               // SVG coordinate system for x/y below
+    "sentosa": { "cx": 395, "cy": 420, "rx": 28, "ry": 9 },   // small island ellipse
     "island_path": "M 70 250 C ...",        // schematic outline, not to scale
-    "labels": [{ "text": "Changi", "x": 715, "y": 192 }]
+    "labels": [{ "text": "Changi", "x": 758, "y": 245 }]
   },
-  "outlets": [{ "id": "jewel", "name": "...", "x": 700, "y": 232 }],     // the brand's own stores (open or committed)
+  "outlets": [{ "id": "jewel", "name": "Jewel Changi Airport flagship", "short": "Jewel",
+                "x": 700, "y": 232 }],     // the brand's own stores (open or committed)
   "clusters": [{ "id": "west-heartland", "label": "West heartland",
                  "x": 240, "y": 170, "r": 55, "demand_index": 82 }],    // demand_index 0–100
   "sites": [
     {
-      "id": "choa-chu-kang", "name": "Choa Chu Kang cluster site", "area": "Choa Chu Kang",
+      "id": "choa-chu-kang", "name": "Choa Chu Kang cluster site", "short": "Choa Chu Kang",
+      "area": "Choa Chu Kang",
       "status": "candidate",                // flagship | candidate
       "x": 240, "y": 165,
       "cups_sold_per_day": 837,

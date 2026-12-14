@@ -1,7 +1,7 @@
 /**
  * DisclaimerBanner — the persistent notice at the top of every page.
- * It is rendered by the root layout, so no page can forget it, and it has
- * no close button on purpose.
+ * It is rendered by the root layout inside the sticky top block, so it is
+ * always visible, no page can forget it, and it has no close button.
  */
 export const DISCLAIMER =
   "Illustrative scenario. Synthetic data. Not affiliated with any brand.";

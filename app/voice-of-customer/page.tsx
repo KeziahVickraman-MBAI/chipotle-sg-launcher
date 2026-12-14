@@ -21,7 +21,7 @@ export const metadata: Metadata = { title: "Voice of Customer" };
 
 export default function VoiceOfCustomerPage() {
   const byItem = Object.fromEntries(voice.items.map((i) => [i.item, i]));
-  const mostTalked = voice.items.find((i) => i.category === "main");
+  const mostTalked = voice.items[0]; // items are sorted by comment count
   const door = summary.roles.door_opener;
   const hero = summary.roles.hidden_favourite;
   const tag = (id: string) => voice.tags.find((t) => t.id === id)?.count ?? 0;
@@ -37,7 +37,7 @@ export default function VoiceOfCustomerPage() {
           <>
             {int(voice.total_comments)} social comments ({platforms}), each tagged as a first reaction,
             a return signal or a price/queue complaint. {tag("first_reaction")} are first reactions;
-            only {tag("return_signal")} say the person came back.
+            only {tag("return_signal")} say they came back or will.
           </>
         }
       />
@@ -63,21 +63,24 @@ export default function VoiceOfCustomerPage() {
         </ChartFrame>
 
         <ChartFrame
-          title="Buzz vs actual return rate"
+          title="Buzz vs return signals vs actual return"
           summary={
             door !== null && hero !== null && (
               <>
-                The {door.item} takes {pct(byItem[door.item]?.buzz_share)} of item buzz, yet only {pct(door.return_rate)} of
-                customers who start with it come back.
-                The {hero.item} has just {pct(byItem[hero.item]?.buzz_share)} of the buzz and the best return rate,{" "}
-                {pct(hero.return_rate)}.
+                Volume follows trial; the type of comment follows loyalty. The {door.item} takes{" "}
+                {pct(byItem[door.item]?.buzz_share)} of item buzz, but only {pct(byItem[door.item]?.return_signal_share)} of its
+                comments are return signals. The {hero.item} has {pct(byItem[hero.item]?.buzz_share)} of the buzz, yet{" "}
+                {pct(byItem[hero.item]?.return_signal_share)} of its comments are return signals, and it has the best actual return
+                rate, {pct(hero.return_rate)}.
               </>
             )
           }
           caption={
             <>
-              Buzz share = the item&apos;s share of the {voice.item_comments} comments that name an item. Return rate = all
-              customers, 21 days, by first main ordered. Mains only: the side dish has no return rate. Highlighted: the hidden favourite.
+              Buzz share = the item&apos;s share of the {voice.item_comments} comments that name an item. Return-signal share =
+              of the item&apos;s own comments, the share tagged as a return signal. Actual return = all customers, 21 days, by
+              first main ordered. Each column has its own scale. Mains only: the side dish has no return rate. Highlighted: the
+              hidden favourite.
             </>
           }
         >

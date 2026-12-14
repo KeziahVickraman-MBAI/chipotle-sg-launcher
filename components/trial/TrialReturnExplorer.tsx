@@ -11,7 +11,7 @@ import TrialReturnScatter from "./TrialReturnScatter";
 import QuadrantLegend from "./QuadrantLegend";
 import ItemTable from "./ItemTable";
 import { pct, int } from "@/lib/format";
-import { SEGMENT_HELP } from "@/lib/quadrants";
+import { SEGMENT_HELP, SEGMENT_PLURAL } from "@/lib/quadrants";
 import type { SegmentId, TrialReturnData } from "@/lib/types";
 
 export default function TrialReturnExplorer({ data }: { data: TrialReturnData }) {
@@ -21,9 +21,9 @@ export default function TrialReturnExplorer({ data }: { data: TrialReturnData })
 
   // One sentence that states the finding, so the chart is optional reading.
   const finding = hero && hero.return_rate !== null
-    ? <>For <strong className="text-ink">{segment.label.toLowerCase()}</strong>, the hidden favourite is the{" "}
-        <strong className="text-accent">{hero.item}</strong>: only {pct(hero.trial_share)} of first orders include it,
-        but {pct(hero.return_rate)} of customers who start with it come back within 21 days
+    ? <>Among <strong className="text-ink">{SEGMENT_PLURAL[segment.id]}</strong>, the hidden favourite is the{" "}
+        <strong className="text-accent">{hero.item}</strong>: {pct(hero.trial_share)} of first orders include it,
+        but {pct(hero.return_rate)} of customers whose first main it was come back within 21 days
         (segment average {pct(segment.return_rate)}).</>
     : <>No clear hidden favourite in this segment.</>;
 
@@ -48,12 +48,12 @@ export default function TrialReturnExplorer({ data }: { data: TrialReturnData })
         caption={<>Mains only. Each dot is a menu item; hover or tap for details. Axes are fixed across segments so you can compare them.</>}
       >
         <TrialReturnScatter segment={segment} axis={data.axis} />
-        <QuadrantLegend />
+        <QuadrantLegend smallN={data.small_sample_n} />
       </ChartFrame>
 
       <section aria-labelledby="item-table-heading" className="rounded-lg border border-line bg-surface p-4 sm:p-5">
         <h2 id="item-table-heading" className="mb-3 text-base font-semibold">
-          Every item, {segment.label.toLowerCase()}
+          Every item: {SEGMENT_PLURAL[segment.id]}
         </h2>
         <ItemTable items={segment.items} hiddenFavourite={segment.hidden_favourite} />
       </section>

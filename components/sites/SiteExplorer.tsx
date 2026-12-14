@@ -19,14 +19,15 @@ export default function SiteExplorer({ data }: { data: SitesData }) {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
-      <figure className="self-start rounded-lg border border-line bg-surface p-4 lg:sticky lg:top-24">
+      <figure className="min-w-0 self-start rounded-lg border border-line bg-surface p-4 lg:sticky lg:top-32">
         <SingaporeMap data={data} selectedId={selectedId} onSelect={setSelectedId} />
         <SiteLegend />
         <figcaption className="mt-2 text-xs text-muted">
           Numbers above pins are net new {data.unit_label} per day. Select a pin or card to see which of our outlets it takes from.
         </figcaption>
       </figure>
-      <div className="space-y-3">
+      <div className="min-w-0 space-y-3">
+        <h2 className="text-base font-semibold">Sites, ranked by net new demand</h2>
         {ordered.map((s) => (
           <SiteCard
             key={s.id}

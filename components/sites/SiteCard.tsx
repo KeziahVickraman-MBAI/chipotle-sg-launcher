@@ -79,12 +79,11 @@ export default function SiteCard({
 
       {selected && <p className="mt-3 text-sm">{site.rationale}</p>}
 
-      {/* The card's content isn't inside the button (buttons may only hold
-            plain text), so selection gets its own small control. */}
+      {/* Headings and lists aren't allowed inside a <button>, so selection
+          gets its own small control instead of making the card a button. */}
       <button
         type="button"
         onClick={onSelect}
-        aria-pressed={selected}
         className="mt-3 min-h-11 rounded-md border border-line px-3 text-sm text-muted hover:text-ink"
       >
         {selected ? "Shown on map" : "Show on map"}

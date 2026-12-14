@@ -46,8 +46,12 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <DisclaimerBanner />
-        <SiteHeader />
+        {/* Banner and header stick to the top together, so the disclaimer is
+            always on screen. */}
+        <div className="sticky top-0 z-40">
+          <DisclaimerBanner />
+          <SiteHeader />
+        </div>
         <main id="main" className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6">
           {children}
         </main>

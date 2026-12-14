@@ -86,7 +86,12 @@ export default function TrialReturnScatter({ segment, axis }: Props) {
   return (
     <div className="h-[380px] w-full sm:h-[440px]">
       <ResponsiveContainer width="100%" height="100%">
-        <ScatterChart margin={{ top: 16, right: 24, bottom: 32, left: 8 }}>
+        <ScatterChart
+          margin={{ top: 16, right: 24, bottom: 32, left: 8 }}
+          // The item table below is the accessible alternative, so skip
+          // Recharts' built-in (unlabelled) keyboard layer.
+          accessibilityLayer={false}
+        >
           {boxes.map((b) => (
             <ReferenceArea
               key={b.q}
@@ -114,7 +119,8 @@ export default function TrialReturnScatter({ segment, axis }: Props) {
           <YAxis
             type="number" dataKey="return_rate" domain={[0, axis.y_max]} ticks={ticks(axis.y_max, 0.2)}
             tickFormatter={asPct} tick={{ fill: "var(--c-muted)", fontSize: 12 }}
-            stroke="var(--c-border)" width={44}
+            stroke="var(--c-border)" width={56}
+            label={{ value: "21-day return →", angle: -90, position: "insideLeft", offset: 4, fill: "var(--c-muted)", fontSize: 12, dy: 50 }}
           />
           <ReferenceLine x={tx} stroke="var(--c-muted)" strokeDasharray="4 4" />
           <ReferenceLine y={ty} stroke="var(--c-muted)" strokeDasharray="4 4" />

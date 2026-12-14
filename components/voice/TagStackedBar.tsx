@@ -25,7 +25,7 @@ export default function TagStackedBar({ items, noItem }: Props) {
     // Height grows with the number of rows so bars never get squashed.
     <div style={{ height: rows.length * 34 + 40 }} className="w-full">
       <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={rows} layout="vertical" margin={{ top: 4, right: 16, bottom: 4, left: 0 }} barCategoryGap={6}>
+        <BarChart data={rows} layout="vertical" margin={{ top: 4, right: 16, bottom: 4, left: 0 }} barCategoryGap={6} accessibilityLayer={false}>
           <CartesianGrid stroke="var(--c-border)" horizontal={false} />
           <XAxis type="number" allowDecimals={false} tick={{ fill: "var(--c-muted)", fontSize: 12 }} stroke="var(--c-border)" />
           <YAxis type="category" dataKey="name" width={170} tick={{ fill: "var(--c-text)", fontSize: 12 }} stroke="var(--c-border)" />

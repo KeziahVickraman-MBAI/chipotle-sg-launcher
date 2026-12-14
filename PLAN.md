@@ -129,6 +129,14 @@ What it is + disclaimer; the story; quick start; data pipeline; metric definitio
 1. scaffold · 2. design tokens + shell · 3. data pipeline + JSON · 4. schema docs + lib · 5. Trial to Favourite · 6. Site Selector · 7. Voice of Customer · 8. Landing · 9. API stub · 10. README + QA (build & lint clean).
 
 ## 14. Orchestrator adjustments to the advisor draft
-- **No pre-existing "pilot kiosk".** Jewel is the brand's first Singapore store, so an existing Jurong East kiosk contradicts the brief. "Nearby outlets" are instead the brand's committed first-wave stores (Jewel flagship + a committed Jurong East store), and the selector scores where the next stores should go relative to them. The beside-outlet example (604 / 388 / +216) sits next to the committed Jurong East store; Choa Chu Kang (837 / 106 / +731) sits in an under-served demand cluster.
-- **Buzz vs return chart** uses two aligned bar panels (buzz share | return rate) sharing the item order, rather than paired bars on one axis, to avoid mixing two measures on one scale.
+- **No pre-existing "pilot kiosk".** Jewel is the brand's first Singapore store, so an existing Jurong East kiosk contradicts the brief. "Nearby outlets" are instead the brand's own open or committed stores (the Jewel flagship + a committed Jurong East store), and the selector scores where the *next* stores should go relative to them. The beside-outlet example (604 / 388 / +216) is Changi Business Park, next to the Jewel flagship; Choa Chu Kang (837 / 106 / +731) sits in an under-served demand cluster and takes a little from the committed Jurong East store.
+- **Buzz vs return chart** is an HTML table with in-cell bars (buzz share | return-signal share | actual return), each column on its own scale, rather than paired bars on one axis. It stays readable on phones and doubles as the table alternative.
 - Chart series colours for the tag breakdown follow the plan's tokens; contrast is checked during build.
+
+## 15. Changes after the Fable review
+- x threshold moved from the median to the midpoint between the median main and the next one up (same classification, no dot on the line).
+- Weekly-brief headline templated from first-reaction counts; analyst point compares return-signal share (new `return_signal_share` field).
+- Example comments picked from the items where each tag is most characteristic.
+- Disclaimer banner made sticky with the header; favicon replaced by an original `app/icon.svg`.
+- Map labels added (site and outlet names), with a minimum width and sideways scroll on phones.
+- Landing page gains a Definitions note; copy clarified ("customers whose first main it was", "where to open next").

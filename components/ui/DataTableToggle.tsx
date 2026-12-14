@@ -19,7 +19,6 @@ export default function DataTableToggle({ chart, table }: Props) {
       <div className="mb-2 flex justify-end">
         <button
           type="button"
-          aria-pressed={showTable}
           onClick={() => setShowTable((v) => !v)}
           className="min-h-11 rounded-md border border-line px-3 text-sm text-muted hover:text-ink"
         >
